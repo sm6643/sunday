@@ -335,6 +335,11 @@ body:not(.qt) #gA>.card:first-of-type,body:not(.qt) #gB>.card:first-of-type{padd
 #ctl>*{margin-left:0!important;margin-right:0!important}
 #tb .hd>button{margin:0}
 #tb .hd>span{margin-right:10px}
+/* 모바일: 아래 줄 버튼도 한 줄 + 옆으로 밀어서 보기 */
+@media(max-width:700px){
+#tb .hd{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;max-width:calc(100vw - 16px);-webkit-overflow-scrolling:touch}
+#tb .hd>*{flex:none}
+}
 </style></head><body>
 <header><h1>탁구 대회 대진표</h1></header>
 <div class="top"><div class="tabs" id="tabs">
