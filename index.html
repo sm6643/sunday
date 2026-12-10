@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>탁구 대회 대진표</title>
+<style>
+:root{--bg:#f4f6f8;--cd:#fff;--tx:#1a1f26;--mu:#5b6672;--ln:#cfd6de;--pr:#1f6feb;--prt:#fff;--ye:#ffe94d;--bad:#ffd9d9;--th:#dfe7f5;--mg:#c026d3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14171b;--cd:#1e2228;--tx:#eceff3;--mu:#9aa6b2;--ln:#38404a;--pr:#5b9dff;--prt:#0b1220;--bad:#5a2326;--th:#2a3340;--mg:#ff66ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14171b;--cd:#1e2228;--tx:#eceff3;--mu:#9aa6b2;--ln:#38404a;--pr:#5b9dff;--prt:#0b1220;--bad:#5a2326;--th:#2a3340;--mg:#ff66ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+header{padding:14px 16px 0}h1{margin:0 0 8px;font-size:22px}
+.tabs{display:flex;gap:6px;padding:0 16px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:8px;padding:8px 14px}
+button.on{background:var(--pr);color:var(--prt);border-color:var(--pr);font-weight:700}
+main{padding:12px 16px 40px}
+.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:14px;overflow-x:auto}
+h2{font-size:18px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--ln);padding:5px 7px;text-align:center}th{background:var(--bg);color:var(--mu);font-weight:600}
+input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:5px 7px;min-width:0}
+input[type=number]{width:4em;text-align:center}input.bad{background:var(--bad)}
+.note{color:var(--mu);font-size:15px;margin:6px 0}.mt{text-align:center}input{text-align:center}td,th{vertical-align:middle;text-align:center}.bad{background:var(--bad)}
+.g1{background:var(--ye);color:#000;font-weight:700}
+.hd{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.ttl{background:var(--pr);color:var(--prt);font-size:15px;font-weight:800;padding:1px 9px;border-radius:4px;letter-spacing:.2em}
+.dt{color:#e11d1d;font-weight:800;font-size:18px}.red{color:#e11d1d;font-weight:800;font-size:24px}.warn{color:#c00000;font-weight:700;font-size:14px}
+:root[data-theme="dark"] .warn,:root:not([data-theme="light"]) .warn{color:#ff8a8a}
+.xl{width:auto;font-weight:700;border:3px solid var(--tx)}
+.xl th,.xl td{border:1px solid var(--tx);padding:2px 5px;font-size:14px;white-space:nowrap}
+.xl th{background:var(--th);color:var(--tx)}
+.dg{background:linear-gradient(to top right,transparent calc(50% - 1px),#e11d1d calc(50% - 1px),#e11d1d calc(50% + 1px),transparent calc(50% + 1px))}
+.xl td.mc{padding:0;background:#fff;vertical-align:middle;text-align:center}.xl td.mc.bad{background:#ffd9d9}.xl .mc input{display:block;width:100%;height:100%;margin:0;border:0;border-radius:0;background:transparent;color:#000;text-align:center;font-weight:900;font-size:40px;line-height:1;padding:0;-webkit-text-stroke:0.6px currentColor}
+.xl input.win{color:#000}
+.xl .mc input{cursor:pointer;caret-color:transparent}
+.xl td.mc.need{background:var(--ye)}
+#pop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:50}
+#pop[hidden]{display:none}
+#pb{background:var(--cd);border:2px solid var(--tx);border-radius:14px;padding:16px;max-width:92vw}
+#pb h3{margin:0 0 12px;text-align:center;font-size:20px}
+.pg{display:flex;gap:10px;justify-content:center}
+.pg button{font-size:36px;font-weight:800;padding:14px 20px;border-width:3px}
+.pg button.pressed{border:7px solid var(--pr);padding:10px 16px}
+.qx-fmt-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.qx-fmt-bar button{font-size:16px;font-weight:700;padding:6px 14px;background:var(--gb);color:var(--gt);border-color:var(--bd)}
+.qx-fmt-bar button.on{background:var(--pr);color:var(--prt);border-color:var(--pr)}
+.qx-match-preview{text-align:center;font-size:17px;font-weight:800;margin:0 0 10px;color:var(--pr)}
+#pb h3.vsh{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.vsh .vst{font-size:16px;text-align:center;margin-bottom:6px}
+.vsh .vsr{display:flex;align-items:center;justify-content:center;gap:18px}
+.vsh .tbx{border:3px solid var(--tx);border-radius:8px;padding:8px 14px;font-size:24px;font-weight:800;background:var(--cd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.3;min-width:96px}
+.vsh .tnp{display:block;white-space:nowrap}
+.vsh .vsc{font-size:56px;font-weight:900;line-height:1;text-align:center}
+.pgl{grid-column:1/-1;font-size:26px;font-weight:900;text-align:center;margin-top:6px}
+.vt{writing-mode:vertical-rl;letter-spacing:.1em;padding:4px 2px}
+.xl input.nm{width:58px;font-size:12.5pt;padding:3px 2px;font-weight:700}
+
+/* 대진표 이름칸과 행 높이 및 주요 열 너비 조정 */
+.xl th,.xl td{padding:1px 4px}
+.xl input.nm{width:58px;font-size:13pt;padding:1px 0;font-weight:700;border:0;border-radius:0;background:transparent;line-height:1.1}
+.xl th.cw,.xl td.cw,.xl th.cl,.xl td.cl{min-width:48px}
+.xl td.rkc{min-width:54px}
+.xl thead tr:first-child th:last-child,.xl td[id^="pn"]{min-width:82px}
+
+.xl input.nm::-webkit-calendar-picker-indicator{display:none!important;opacity:0}
+.pd{width:56px;cursor:pointer;font-size:22px;font-weight:700;color:var(--tx);user-select:none}.pd.on{background:var(--ye);color:#000}
+.xl td[id^=w]:not([id^=wr]){color:#1403ed}
+.hid,.hg{display:none}
+.xl .mc input{-moz-appearance:textfield;appearance:textfield;text-align:center;padding-left:0;padding-right:0}
+.xl .mc input::-webkit-inner-spin-button,.xl .mc input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;display:none}
+.xl .cw{border-right-color:var(--li);border-left:3px solid var(--tx)}.xl .cl{border-left-color:var(--li)}
+.xl td.cw,.xl td.cl{font-size:14pt}
+.xl td.rkc{font-size:14pt;font-weight:800}
+.xl td.rkc.top3{background:#e11d1d;color:#fff}
+.xl td.bsc{font-size:14pt}
+.xl td.pd{font-size:20px;line-height:1;font-weight:900;-webkit-text-stroke:1.5px currentColor}
+.xl td.pd.on{font-size:0;color:transparent;-webkit-text-stroke:0}
+.xl td.pd.on::after{content:"";display:block;width:13.33px;height:13.33px;border:2px solid #000;border-radius:50%;margin:0 auto}
+.xl td.pn0{border-bottom-color:var(--li);vertical-align:middle}.xl td.pn1{border-top-color:var(--li);vertical-align:middle}
+.xl td.nl0{border-bottom-color:var(--li)}.xl td.nl1{border-top-color:var(--li)}
+.xl th.hh0{border-bottom-color:var(--li);vertical-align:bottom;padding-bottom:0;line-height:1.1}.xl th.hh1{border-top-color:var(--li);vertical-align:top;padding-top:0;line-height:1.1}
+html{-webkit-text-size-adjust:100%}.card{-webkit-overflow-scrolling:touch}
+@media(max-width:700px){body{font-size:16px}main{padding:8px 8px 32px}header{padding:10px 10px 0}.tabs{padding:0 10px}h1{font-size:19px}.card{padding:8px}.bar{gap:8px}button{padding:8px 10px}.hd{gap:8px}.red{font-size:18px}.dt{font-size:15px}.pg button{font-size:30px;padding:10px 14px}input,textarea{font-size:16px}#pb{padding:12px}}
+:root{--gb:#e6e8eb;--gt:#555;--li:#e6e6e6;--bd:#6b7280;--rl:#9aa3ad}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--gb:#2d333b;--gt:#b4bcc6;--li:#4a525c;--bd:#8b95a1;--rl:#667080}}
+:root[data-theme="dark"]{--gb:#2d333b;--gt:#b4bcc6;--li:#4a525c;--bd:#8b95a1;--rl:#667080}
+#tabs button:not(.on),#sMode button:not(.on),#sFmt button:not(.on){background:var(--gb);color:var(--gt);border-color:var(--gb)}
+#tabs button,#sMode button,#sFmt button,#rst{font-size:14px;padding:5px 10px}
+.bar label{font-size:14px}.bar label input{font-size:14px;padding:3px 4px;width:3.5em}
+.red{font-size:18px}
+#tb .bar,.tabs{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+#tb .bar>*,.tabs button{flex:none}
+@media(max-width:700px){#tb .bar{gap:6px}#tabs button,#sMode button,#sFmt button,#rst{font-size:13px;padding:5px 7px}.bar label{font-size:13px}}
+.top{display:flex;align-items:center;gap:14px;padding:0 16px;overflow-x:auto;white-space:nowrap}
+.top .tabs{padding:0;overflow:visible;flex:none}
+#ctl{display:flex;align-items:center;gap:10px;flex:none}#ctl[hidden]{display:none}#ctl>*{flex:none}
+#ctl label{font-size:14px}#ctl label input{font-size:14px;padding:3px 4px;width:3.5em}
+@media(max-width:700px){.top{padding:0 10px;gap:8px}#ctl{gap:6px}#ctl label{font-size:13px}}
+#pick{font-size:14px;padding:5px 12px}
+#pb{max-height:92vh;overflow-y:auto}.pk{max-height:50vh;overflow-y:auto;margin-bottom:8px}.pk table{width:auto;margin:0 auto}.pk th,.pk td{padding:6px 14px}.ck{width:24px;height:24px}
+#nsp{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;background:var(--cd);border:2px solid var(--pr);border-radius:14px;padding:8px 12px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#nsp[hidden]{display:none}
+#nsp button{font-size:28px;width:64px;height:56px;padding:0;line-height:1}
+#nsv{font-size:26px;font-weight:800;min-width:2.2em;text-align:center}
+.xl input.nm{cursor:pointer;caret-color:transparent}
+.xl input.nm.sel{outline:3px solid var(--pr);outline-offset:-2px}
+.nlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;max-height:65vh;overflow-y:auto;margin-bottom:10px;padding-right:32px}
+.nlg button.used{background:var(--gb);color:var(--mu);font-weight:400;border:1px solid var(--ln)}
+.nlg button{font-size:18px;padding:6px 6px;border:2px solid var(--bd);color:var(--tx);font-weight:800}
+.nlg::-webkit-scrollbar{width:44px}
+.nlg::-webkit-scrollbar-track{background:var(--bg);border-radius:8px}
+.nlg::-webkit-scrollbar-thumb{background:var(--ln);border-radius:8px;border:4px solid var(--bg)}
+#tabs button:not(.on),#sMode button:not(.on),#sFmt button:not(.on){border-color:var(--bd)}
+#ctl label{border:1px solid var(--bd);border-radius:8px;padding:3px 8px}#ctl label input{border-color:var(--bd)}
+#rl{max-height:65vh;overflow-y:auto}
+#rl th{position:sticky;top:0;z-index:2;background:var(--th);color:var(--tx);box-shadow:0 1px 0 var(--bd)}
+#pop.np{background:transparent;pointer-events:none;align-items:flex-start;justify-content:flex-start}
+#pop.np #pb{pointer-events:auto;position:absolute;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#pop.np .nlg{max-height:calc(100vh - 250px)}
+@media(max-width:700px){#pop.np .nlg{max-height:calc(48vh - 125px);padding-right:16px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}#pop.np #pb{padding:10px}#pop.np h3{font-size:16px;margin:0 0 6px}#pop.np .note{margin:2px 0}.nlg::-webkit-scrollbar{width:28px}.nlg button{font-size:16px}}
+.r2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;align-items:start}
+#rl th,#rl td{border-color:var(--rl)}
+#rl td{padding:1px 6px}#rl th{padding:3px 6px}#rl input{padding:1px 4px;font-size:14px}#rl button{padding:2px 8px;font-size:13px}
+#pop.np #pb h3{cursor:move;touch-action:none;user-select:none}
+#pop.np #pb.sized{display:flex;flex-direction:column;overflow:hidden}
+#pop.np #pb.sized .nlg{max-height:none;flex:1 1 auto;min-height:0}
+#rsz{position:absolute;right:3px;bottom:3px;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 48%,var(--bd) 48%,var(--bd) 56%,transparent 56%,transparent 68%,var(--bd) 68%,var(--bd) 76%,transparent 76%)}
+#dz{position:fixed;inset:0;z-index:45;cursor:crosshair;touch-action:none}#dz[hidden]{display:none}
+#dl{position:absolute;left:0;top:0;width:0;height:0;z-index:40;pointer-events:none}
+#dl .rc{position:absolute;border:3px solid #e11d1d;box-sizing:border-box;pointer-events:none}
+#dr,#drc{font-size:14px;padding:5px 12px;position:relative;z-index:46}
+#pop.pkm #pb{position:absolute;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#pop.pkm #pb h3{cursor:move;touch-action:none;user-select:none}
+/* 랜덤매칭 선택 인원·팀 안내 글씨 강조 */
+#pkn{color:#1f6feb;font-size:30px;font-weight:900;line-height:1.25;text-align:center;margin:10px 0 14px}
+#pop.pkm #pb.sized{display:flex;flex-direction:column;overflow:hidden}
+#pop.pkm #pb.sized .pkl{max-height:none;flex:1 1 auto;min-height:0}
+.pkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 10px;max-height:55vh;overflow-y:auto;margin-bottom:8px;padding-right:12px}
+.pki{display:flex;align-items:center;gap:6px;border:2px solid var(--rl);border-radius:8px;padding:3px 8px;cursor:pointer;background:var(--cd)}
+.pki span:first-of-type{font-weight:700}
+#stt{font-size:14px;padding:3px 12px}
+#pop.pdm #pb{position:absolute;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#pop.pdm #pb h3{cursor:move;touch-action:none;user-select:none}
+.xl td.mc.pcell,.xl td.mc.fl5{box-shadow:inset 0 0 0 5px var(--pr)}
+.xl td.mc.pcell2,.xl td.mc.fl5b{box-shadow:inset 0 0 0 5px #9dc2ff}
+#ab{font-size:14px;padding:5px 12px}
+.gt{font-size:20px;font-weight:800;margin:10px 0 6px;color:var(--pr)}
+#ab:not(.on),#dr:not(.on),#drc{background:var(--gb);color:var(--gt);border-color:var(--bd)}
+#hsum td,#hsum th{white-space:nowrap;padding:4px 12px}
+#hsum td:first-child,#hsum th:first-child{position:sticky;left:0;background:var(--cd);font-weight:700}
+#hsum .ct{border-left:3px solid var(--tx)}
+#asv,#loadRoster{font-size:14px;padding:5px 12px;flex:none;line-height:1.5;border:1px solid var(--bd);border-radius:8px;background:var(--gb);color:var(--gt)}
+#asv.on,#loadRoster.on{background:var(--pr);color:var(--prt);border-color:var(--pr)}
+
+/* ---------- 분기대회 ---------- */
+#qw{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+#qm{flex:1 1 560px;min-width:0}
+#qx{flex:none;width:440px;max-width:100%}
+#qp{flex:none;width:480px;max-width:100%}
+#qx[hidden],#qp[hidden]{display:none}
+@media(max-width:1100px){#qm,#qx,#qp{flex-basis:100%;width:100%}}
+body.qt .gt{font-size:38px;font-weight:900;margin:6px 0 8px}
+#qxt table{width:100%}
+#qxt th,#qxt td{padding:6px 6px;font-size:16px;font-weight:700;white-space:nowrap;vertical-align:middle;text-align:center}
+#qxt td.qxn{min-width:86px;font-size:19px;font-weight:800;line-height:1.3}
+#qxt td.qxn .qx-p{display:block;white-space:nowrap}
+#qxt td.qx-sc{white-space:nowrap;vertical-align:middle;text-align:center}
+#qxt .qx-sc-wrap{display:inline-flex;align-items:center;justify-content:center;gap:6px;vertical-align:middle}
+#qxt .qx-colon{font-size:24px;font-weight:900;line-height:1}
+#qxt input{display:inline-flex;align-items:center;justify-content:center;width:2.6em;height:48px;font-size:28px;font-weight:900;line-height:1;padding:0;text-align:center;vertical-align:middle;cursor:pointer;caret-color:transparent;-webkit-text-stroke:0.5px currentColor}
+#qxt input:hover{outline:2px solid var(--pr);outline-offset:-1px}
+body.qt .qh{display:none}
+#qt{font-size:14px;padding:5px 12px}
+#qt:not(.on){background:var(--gb);color:var(--gt);border-color:var(--bd)}
+.qsp{display:inline-flex;flex-direction:column;gap:2px;vertical-align:middle;margin:0 8px}
+.qsp button{padding:0;width:36px;height:22px;line-height:1;font-size:14px}
+#qnv{font-size:20px;font-weight:800}
+#qtb table{width:auto}
+#qtb th,#qtb td{padding:2px 3px;font-size:14px}
+input.qn{width:66px;font-size:13pt;font-weight:700;padding:3px 0;cursor:pointer;caret-color:transparent}
+input.qn.sel{outline:3px solid var(--pr);outline-offset:-2px}
+input.qn.bad{background:var(--bad)}
+.qtoggle{font-size:13px;padding:3px 9px;margin-left:5px;vertical-align:middle}
+.gt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gtname{display:inline-block}
+#qm.q-both-hidden{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#qm.q-both-hidden>div[data-g]{flex:0 0 auto}
+#qm.q-both-hidden>#qp{flex:0 0 auto;align-self:flex-start}
+#qm.q-both-hidden .gt{margin-bottom:6px}
+
+/* ---------- 종합순위표 및 부동 창 이동/크기조절 ---------- */
+#qrank table{width:100%}
+#qrank th,#qrank td{padding:5px 6px;font-size:15px;font-weight:700;white-space:nowrap}
+#qrank td.qrk{font-weight:800;width:74px}
+#qrank td.qgrp{width:54px;color:var(--pr);font-weight:800}
+#qrank td.qmems{text-align:left;padding-left:10px}
+#qrank .qmb{display:inline-block;padding:1px 6px;margin:1px 3px 1px 0;background:var(--bg);border:1px solid var(--ln);border-radius:5px;font-size:14px}
+.qfloat h2{cursor:move;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qfloat.floating{position:fixed;z-index:42;box-shadow:0 8px 26px rgba(0,0,0,.32);margin:0;max-width:none}
+.qfloat.sized{display:flex;flex-direction:column;overflow:hidden}
+.qfloat.sized .qbody{flex:1 1 auto;min-height:0;overflow:auto}
+.qfloat .qrsz{position:absolute;right:3px;bottom:3px;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 48%,var(--bd) 48%,var(--bd) 56%,transparent 56%,transparent 68%,var(--bd) 68%,var(--bd) 76%,transparent 76%)}
+.qfloat .qrst-pos{font-size:12px;padding:2px 7px;font-weight:600}
+
+/* ---------- 팀 입력 창 이동/크기조절 및 창 크기 연동 능동형 텍스트 ---------- */
+#qpCard{--qpscale:1;position:relative}
+#qpCard h2{
+  cursor:move;
+  touch-action:none;
+  user-select:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:calc(18px * var(--qpscale));
+  margin:0 0 calc(8px * var(--qpscale));
+}
+#qpCard .qp-head-left{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+#qpCard .qtoggle{
+  font-size:calc(13px * var(--qpscale));
+  padding:calc(3px * var(--qpscale)) calc(9px * var(--qpscale));
+}
+#qpCard .qsp button{
+  width:calc(36px * var(--qpscale));
+  height:calc(22px * var(--qpscale));
+  font-size:calc(14px * var(--qpscale));
+}
+#qpCard #qnv{font-size:calc(20px * var(--qpscale));font-weight:800}
+#qpCard .qp-body .note{
+  font-size:calc(15px * var(--qpscale));
+  line-height:1.45;
+  margin:calc(6px * var(--qpscale)) 0;
+}
+#qpCard #qtb th,#qpCard #qtb td{
+  font-size:calc(14px * var(--qpscale));
+  padding:calc(2px * var(--qpscale)) calc(3px * var(--qpscale));
+}
+#qpCard input.qn{
+  width:calc(66px * var(--qpscale));
+  font-size:calc(13pt * var(--qpscale));
+  padding:calc(3px * var(--qpscale)) 0;
+}
+#qpCard #qap{
+  font-size:calc(17px * var(--qpscale));
+  padding:calc(8px * var(--qpscale)) calc(14px * var(--qpscale));
+}
+#qpCard.floating{position:fixed;z-index:42;box-shadow:0 8px 26px rgba(0,0,0,.32);margin:0;max-width:none}
+#qpCard.sized{display:flex;flex-direction:column;overflow:hidden}
+#qpCard.sized .qp-body{flex:1 1 auto;min-height:0;overflow:auto}
+#qpCard .qrsz{position:absolute;right:3px;bottom:3px;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 48%,var(--bd) 48%,var(--bd) 56%,transparent 56%,transparent 68%,var(--bd) 68%,var(--bd) 76%,transparent 76%)}
+#qpCard .qrst-pos{font-size:calc(12px * var(--qpscale));padding:calc(2px * var(--qpscale)) calc(7px * var(--qpscale));font-weight:600}
+
+/* ---------- 종합순위표 중앙 제목 및 창 크기 연동 능동형 텍스트 ---------- */
+#qrankCard{--qscale:1}
+#qrankCard:not(.floating){position:relative}
+#qrankCard h2{font-size:calc(18px * var(--qscale))}
+#qrankCard .qrank-heading{
+  text-align:center;
+  font-weight:900;
+  line-height:1.25;
+  margin:4px 0 12px;
+  font-size:calc(36px * var(--qscale));
+}
+#qrankCard .qbody .note{
+  font-size:calc(30px * var(--qscale));
+  line-height:1.4;
+}
+#qrankCard #qrank th,
+#qrankCard #qrank td{
+  font-size:calc(30px * var(--qscale));
+  line-height:1.3;
+  padding:calc(8px * var(--qscale)) calc(10px * var(--qscale));
+}
+#qrankCard #qrank td.qrk{
+  width:auto;
+  min-width:calc(120px * var(--qscale));
+  white-space:nowrap;
+}
+#qrankCard #qrank td.qgrp{
+  width:auto;
+  min-width:calc(92px * var(--qscale));
+  white-space:nowrap;
+}
+#qrankCard #qrank td.qmems{
+  text-align:left;
+  padding-left:calc(14px * var(--qscale));
+  white-space:normal;
+}
+#qrankCard #qrank .qmb{
+  display:inline-block;
+  padding:calc(3px * var(--qscale)) calc(10px * var(--qscale));
+  margin:calc(2px * var(--qscale)) calc(5px * var(--qscale)) calc(2px * var(--qscale)) 0;
+  font-size:calc(28px * var(--qscale));
+  line-height:1.25;
+}
+
+/* ---------- A팀 vs B팀 시합 창: 크기 연동 글자 + 삭제 버튼 ---------- */
+#qxtCard{--qxs:1}
+#qxtCard:not(.floating){position:relative}
+#qxtCard h2{font-size:calc(18px * var(--qxs))}
+#qxtCard .qx-btns{display:inline-flex;gap:6px;align-items:center}
+#qxtCard #qxdel,#qxtCard .qrst-pos{font-size:calc(12px * var(--qxs));padding:calc(2px * var(--qxs)) calc(7px * var(--qxs));font-weight:600;cursor:pointer}
+#qxtCard #qxdel{color:#c00000;font-weight:800}
+#qxtCard #qxt th,#qxtCard #qxt td{padding:calc(6px * var(--qxs));font-size:calc(16px * var(--qxs))}
+#qxtCard #qxt td.qxn{min-width:calc(86px * var(--qxs));font-size:calc(19px * var(--qxs))}
+#qxtCard #qxt input{font-size:calc(38px * var(--qxs));font-weight:800;-webkit-text-stroke:0;height:calc(48px * var(--qxs));width:calc(73px * var(--qxs))}
+#qxtCard #qxt .qx-sc-wrap{gap:calc(6px * var(--qxs))}
+#qxtCard #qxt .qx-colon{font-size:calc(24px * var(--qxs))}
+#qxtCard .note{font-size:calc(15px * var(--qxs))}
+/* ---------- 팀 입력 삭제 버튼 / 중복 이름 안내 ---------- */
+#qpCard .qp-btns{display:inline-flex;gap:6px;align-items:center}
+#qpCard #qpdel{font-size:calc(12px * var(--qpscale));padding:calc(2px * var(--qpscale)) calc(7px * var(--qpscale));font-weight:800;color:#c00000;cursor:pointer}
+#dupmsg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:#c00000;color:#fff;font-size:26px;font-weight:800;padding:18px 28px;border-radius:12px;white-space:nowrap;box-shadow:0 8px 26px rgba(0,0,0,.35);pointer-events:none}
+body.qt .card.qh.need-pts:has(#mt){display:block}
+.tienote div{color:#c00000;font-weight:800;font-size:16px;margin:0 0 10px}
+.tienote button{margin-left:6px;font-weight:800}
+/* 대진결과 입력창은 항상 맨 위 */
+#pop.pdm{z-index:2147483000!important}
+/* 확정 전 순위(1~2위 등)는 옅은 회색 */
+#qrank td.qrk.qpend{color:#b8bec6}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #qrank td.qrk.qpend{color:#5c6570}}
+/* 종합순위 "1위" 글자 2배, 진하게 */
+#qrankCard #qrank td.qrk{font-size:calc(44px * var(--qscale));font-weight:900;line-height:1.15}
+#qrankCard #qrank td.qrk:not(.qpend){color:#000;-webkit-text-stroke:calc(1px * var(--qscale)) currentColor}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #qrankCard #qrank td.qrk:not(.qpend){color:#fff}}
+/* 대진표가 하나일 때 "A조" 숨김, 대진표를 위로 올리기 */
+.gt[hidden]{display:none}
+body:not(.qt) #tb{margin-top:-10px}
+body:not(.qt) #tb .hd{margin-bottom:4px}
+body:not(.qt) #tb .gt{margin:0 0 4px}
+body:not(.qt) #gA>.card:first-of-type,body:not(.qt) #gB>.card:first-of-type{padding-top:4px}
+/* 상단 버튼 사이 간격을 모두 6px로 통일 */
+.top,#ctl,#tb .hd,#sMode,#sFmt{gap:6px!important}
+#sMode button,#sFmt button{border-radius:8px!important}
+#ctl>*{margin-left:0!important;margin-right:0!important}
+#tb .hd>button{margin:0}
+#tb .hd>span{margin-right:10px}
+/* 모바일: 아래 줄 버튼도 한 줄 + 옆으로 밀어서 보기 */
+@media(max-width:700px){
+#tb .hd{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;max-width:calc(100vw - 16px);-webkit-overflow-scrolling:touch}
+#tb .hd>*{flex:none}
+}
+</style></head><body>
+<header><h1>탁구 대회 대진표</h1></header>
+<div class="top"><div class="tabs" id="tabs">
+<button data-t="b" class="on">대진표</button><button data-t="r">선수명단·부수</button><button data-t="h">순위기록</button></div>
+<div id="ctl">
+  <span class="seg" id="sMode"><button data-v="s">단식</button><button data-v="d">복식</button></span>
+  <span class="seg" id="sFmt"><button data-v="2">3전 2승</button><button data-v="3">5전 3승</button></span>
+  <label id="lbA"><span id="lbAt">팀(선수) 수</span> <input type="number" id="nT" min="3" max="50"></label>
+  <label id="lbB" hidden>B조 팀(선수) 수 <input type="number" id="nT2" min="3" max="50"></label>
+  <button id="rst" class="on">초기화</button>
+</div><button id="asv" hidden>저장 위치 지정</button><button id="loadRoster" hidden>불러오기</button><span id="saveStatus" class="note" aria-live="polite"></span></div>
+<main>
+<section id="tb">
+ <div class="hd"><span class="dt" id="dt"></span><span class="ttl" id="ttl"></span><span class="red" id="fm"></span><button id="pick" class="on">랜덤매칭</button> <button id="ab">AB조</button> <button id="dr">그리기</button> <button id="drc">그림지우기</button> <button id="qt">분기대회</button></div>
+ <div id="qw"><div id="qm">
+ <div id="gA" data-g="0"></div>
+ <div id="gB" data-g="1" hidden></div>
+ <p class="qh"><button id="rec" class="on">이 순위를 순위기록에 저장</button></p>
+ </div>
+ <div id="qx" hidden>
+  <div class="card qfloat" id="qxtCard"><h2><span>✥ A팀 vs B팀 시합</span><span class="qx-btns"><button type="button" id="qxdel">삭제</button><button type="button" class="qrst-pos" data-qrst="qxtCard" hidden>원위치</button></span></h2><div class="qbody"><div id="qxt"></div><p class="note">같은 순위끼리 시합합니다. 점수를 클릭해 입력하세요.</p></div><div class="qrsz" title="끌어서 크기 조절"></div></div>
+  <div class="card qfloat" id="qrankCard"><h2><span class="qtitle-drag">✥</span><button type="button" class="qrst-pos" data-qrst="qrankCard" hidden>원위치</button></h2><div class="qbody"><div class="qrank-heading">종합순위표</div><div id="qrank"></div><p class="note">각 순위 시합의 승자가 앞 순위, 패자가 다음 순위가 되며 팀원 전체를 가로로 표시합니다.</p></div><div class="qrsz" title="끌어서 크기 조절"></div></div>
+ </div>
+ <span id="qph"></span><div id="qp" hidden><div class="card" id="qpCard"><h2><span class="qp-head-left">✥ 팀 입력 <button id="qhide" class="qtoggle">숨김</button> <span class="qsp"><button data-q="1" title="팀 늘리기">▲</button><button data-q="-1" title="팀 줄이기">▼</button></span><span id="qnv"></span></span><span class="qp-btns"><button type="button" id="qpdel">삭제</button><button type="button" class="qrst-pos" data-qrst="qpCard" hidden>원위치</button></span></h2><div class="qp-body">
+  <div id="qtb"></div><p id="qaprow"><button id="qap" class="on">대진표에 반영</button></p><p class="note" id="qmsgrow"><span id="qmsg"></span></p></div><div class="qrsz" title="끌어서 크기 조절"></div></div></div>
+ </div>
+</section>
+<section id="rs" hidden>
+ <div class="card"><h2>선수 추가</h2><div class="bar"><input id="rn" placeholder="이름"><input id="rr" type="number" placeholder="부수"><input id="rg" class="hg" placeholder="조(A/B)" style="width:6em"><button id="ra" class="on">추가</button></div>
+ <p class="note">엑셀에서 이름과 부수 칸을 복사한 뒤 [한꺼번에 추가] 버튼을 누르고 붙여넣으세요.</p>
+ <p><button id="rb" class="on">한꺼번에 추가</button> <button id="sa">오름차순정렬</button> <button id="sd">내림차순정렬</button> <input id="rq" placeholder="이름 또는 부수" style="width:11em"> <button id="qb">검색</button></p></div>
+ <div class="card"><h2>선수 명단 <small class="note" id="rc"></small></h2><div id="rl"></div></div>
+</section>
+<section id="hs" hidden>
+ <div class="card"><div class="bar"><input id="hf" placeholder="이름으로 찾기"><button id="hc">기록 전체 지우기</button></div><h2>이름별 요약</h2><div id="hsum"></div></div>
+</section>
+<div id="dz" hidden></div><div id="dl"></div>
+<div id="nsp" hidden><button data-n="1">▲</button><span id="nsv"></span><button data-n="-1">▼</button></div>
+<div id="pop" hidden><div id="pb"></div></div><datalist id="ro"></datalist>
+</main>
+<script>
+const KEY="ttApp1",$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=S||{mode:"s",target:3,roster:[],hist:[],s:{n:3,t:[],r:{}},d:{n:3,t:[],r:{}}};
+S.sb=S.sb||{n:3,t:[],r:{}};S.db=S.db||{n:3,t:[],r:{}};
+S.q=S.q&&Array.isArray(S.q.t)?S.q:{n:10,t:[]};qens();qxens();if(S.qt)S.mode="d";
+let FH=null,FH0=null,fbusy=false,lastW=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let gi=0,GC=null;const cur=()=>S[S.mode+(gi?"b":"")],per=()=>S.mode=="d"?2:1,q=id=>GC.querySelector("#"+id)||document.getElementById(id),AB=()=>S.ab||S.qt,gn=g=>S.qt?(g?"B팀 ":"A팀 "):(g?"B조 ":"A조 "),grps=()=>AB()?[0,1]:[0];
+function G(g){gi=g;GC=document.getElementById(g?"gB":"gA")}
+let order_=[],done=0,tot=0,RES=[{},{}];
+function tnv(i){const a=cur().t[i].p.slice(0,per()).map(x=>x.trim()).filter(Boolean);return (a.length?a:[(i+1)+"팀"]).map(x=>"<span class='tnp'>"+esc(x)+"</span>").join("")}
+function tname(i){const t=cur().t[i];const s=t.p.slice(0,per()).map(x=>x.trim()).filter(Boolean).join(" / ");return s||(i+1)+"팀"}
+function ensure(){const c=cur();while(c.t.length<c.n)c.t.push({p:["",""],pd:[0,0]})}
+function hdr(){$("ttl").textContent=S.mode=="d"?"복 식":"단 식";$("fm").textContent=(S.target==3?"5전 3승":"3전 2승")+" 用";
+ $("dt").textContent=new Date().toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"short"})}
+/* ---------- 엑셀 모양 대진표 ---------- */
+function boardG(){const $=q;
+ const c=cur(),p=per(),n=c.n;ensure();
+ const RH=["승","패","승률","승점","순위","이름","공방율","세트<br>득점","세트<br>실점","부수"].concat(p==2?["부수합"]:[],["조","참가비","성명"]);
+ let h='<table class="xl"><thead><tr><th rowspan="'+(1+p)+'">번호</th><th rowspan="'+(1+p)+'">이름</th>';
+ for(let j=0;j<n;j++)h+="<th>"+(j+1)+"</th>";
+ const HID=["승률","승점","이름","공방율","세트<br>득점","세트<br>실점","조"];RH.forEach(x=>h+='<th rowspan="'+(1+p)+'"'+(HID.includes(x)?' class="hid"':x=="승"?' class="cw"':x=="패"?' class="cl"':"")+">"+x+"</th>");h+="</tr>";
+ for(let k=0;k<p;k++){h+="<tr>";for(let j=0;j<n;j++)h+="<th"+(p==1?' class="vt"':' class="hh'+k+'"')+' id="hn'+j+"-"+k+'"></th>';h+="</tr>"}
+ h+="</thead><tbody>";
+ for(let i=0;i<n;i++)for(let k=0;k<p;k++){
+  const rs=p>1?' rowspan="'+p+'"':"",t=c.t[i];
+  h+="<tr>";
+  if(!k)h+="<td"+rs+">"+(i+1)+"</td>";
+  h+='<td'+(p==2?' class="nl'+k+'"':"")+'><input class="nm" readonly inputmode="none" data-i="'+i+'" data-k="'+k+'" value="'+esc(t.p[k])+'"></td>';
+  if(!k){for(let j=0;j<n;j++)h+=i==j?'<td class="dg"'+rs+"></td>":'<td class="mc"'+rs+'><input type="number" readonly min="0" id="c'+i+"-"+j+'" data-c="'+i+"-"+j+'"></td>';
+   ["w","l","wr","pt","rk"].forEach(x=>h+="<td"+rs+(x=="wr"||x=="pt"?' class="hid"':x=="w"?' class="cw"':x=="l"?' class="cl"':x=="rk"?' class="rkc"':"")+' id="'+x+i+'"></td>')}
+  h+='<td class="hid" id="nn'+i+"-"+k+'"></td>';
+  if(!k)["sr","sf","sa"].forEach(x=>h+="<td"+rs+' class="hid" id="'+x+i+'"></td>');
+  h+='<td id="bu'+i+"-"+k+'"></td>';
+  if(!k){if(p==2)h+="<td"+rs+' class="bsc" id="bs'+i+'"></td>';h+="<td"+rs+' class="hid" id="gp'+i+'"></td>'}
+  h+='<td class="pd'+(t.pd[k]?" on":"")+'" data-i="'+i+'" data-k="'+k+'">'+(t.pd[k]?"○":"")+'</td><td'+(p==2?' class="pn'+k+'"':"")+' id="pn'+i+"-"+k+'"></td></tr>'}
+ $("bd").innerHTML=h+"</tbody></table>";
+ let m='<table><thead><tr><th>대진</th><th>세트별 점수 (앞팀 : 뒤팀) · 합계 자동</th></tr></thead><tbody>';
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const k=i+"-"+j,r=c.r[k]||{},v=f=>r[f]==null?"":r[f];
+  const inp=f=>'<input type="number" min="0" data-m="'+k+'" data-f="'+f+'" value="'+v(f)+'">';
+  m+='<tr><td class="mt" id="mn'+k+'"></td><td>'+setInputs(k,r)+'<div class="note" id="ms'+k+'"></div></td></tr>'}
+ $("mt").innerHTML=m+"</tbody></table>";
+ document.getElementById(gi?"nT2":"nT").value=n;
+ document.querySelectorAll("#sMode button").forEach(b=>b.classList.toggle("on",b.dataset.v==S.mode));
+ document.querySelectorAll("#sFmt button").forEach(b=>b.classList.toggle("on",+b.dataset.v==S.target));
+ sq();hdr();
+}
+function viewAB(){const a=AB();$("gB").hidden=!a;$("lbB").hidden=!a;$("lbAt").textContent=a?(S.qt?"A팀 팀(선수) 수":"A조 팀(선수) 수"):"팀(선수) 수";$("lbB").firstChild.nodeValue=(S.qt?"B팀":"B조")+" 팀(선수) 수 ";$("ab").classList.toggle("on",!!S.ab);$("ab").hidden=!!S.qt;document.querySelectorAll(".gt").forEach((x,i)=>{x.hidden=!a;const n=x.querySelector(".gtname");if(n)n.textContent=S.qt?(i?"B팀":"A팀"):(i?"B":"A")+"조";const tg=x.querySelector(".qboard-toggle");if(tg)tg.hidden=!S.qt});if(!S.qt)qBoardHidden=[false,false];qBoardsView();document.body.classList.toggle("qt",!!S.qt);$("qt").classList.toggle("on",!!S.qt);$("qp").hidden=!S.qt;$("qx").hidden=!S.qt;if(S.qt){qrender();qxrender();qpUpdateScale();qrankUpdateScale()}}
+function board(){const k=gi;viewAB();for(const g of grps()){G(g);boardG()}G(k);refresh()}
+function sq(){const t=GC.querySelector(".xl td.mc");if(!t)return;const h=Math.round(t.getBoundingClientRect().height),w=Math.round(h*4/3),d=per()==2;if(!h)return;
+ GC.querySelectorAll(".xl td.mc").forEach(x=>{x.style.width=x.style.minWidth=w+"px";const i=x.firstChild;i.style.width="100%";if(d)i.style.height=(h-1)+"px";else i.style.height=h+"px"})}
+/* ---------- 세트별 점수 ---------- */
+/* 한 경기의 세트 수만큼 점수 칸을 만듭니다 (3전2승=3세트, 5전3승=5세트) */
+function setInputs(k,r){const n=S.qt?3:S.target*2-1;let h="";
+ for(let s=0;s<n;s++){const v=f=>{const x=r.sp&&r.sp[s]?r.sp[s][f]:null;return x==null?"":x};
+  const box=f=>'<input type="number" min="0" style="width:46px" data-sm="'+k+'" data-si="'+s+'" data-sf="'+f+'" value="'+v(f)+'">';
+  h+='<span style="display:inline-block;margin:2px 10px 2px 0;white-space:nowrap"><small>'+(s+1)+'세트</small> '+box(0)+" : "+box(1)+"</span>"}
+ return h}
+/* 세트 점수를 모두 더하고, 대진표의 세트 결과와 맞는지 확인합니다 */
+function setSum(r){let pa=0,pb=0,wa=0,wb=0,cnt=0,half=false;
+ (r.sp||[]).forEach(x=>{if(!x)return;const a=x[0],b=x[1];if(a==null&&b==null)return;if(a==null||b==null||a==b){half=true;return}
+  cnt++;pa+=a;pb+=b;if(a>b)wa++;else wb++});
+ return{pa,pb,any:cnt>0||half,ok:cnt>0&&!half&&wa==r.a&&wb==r.b}}
+/* 순위를 못 가린 팀들은 같은 순위 번호를 줍니다 */
+function rankNums(order,groups){const rk={};order.forEach((i,x)=>{const g=groups.find(u=>u.g.includes(i));
+  rk[i]=(g?Math.min(...g.g.map(j=>order.indexOf(j))):x)+1});return rk}
+/* ---------- ITTF 순위 계산 ---------- */
+function stat(ids,M){const s={};ids.forEach(i=>s[i]={pts:0,w:0,l:0,sf:0,sa:0,pf:0,pa:0});
+ M.forEach(m=>{if(!(ids.includes(m.i)&&ids.includes(m.j)))return;const x=s[m.i],y=s[m.j];
+  x.sf+=m.a;x.sa+=m.b;y.sf+=m.b;y.sa+=m.a;x.pf+=m.pa;x.pa+=m.pb;y.pf+=m.pb;y.pa+=m.pa;
+  if(m.a>m.b){x.w++;y.l++;x.pts+=2;y.pts+=1}else{y.w++;x.l++;y.pts+=2;x.pts+=1}});return s}
+const R=(f,a)=>a?f/a:(f?99:0);
+const cmp=(a,b)=>{for(let i=0;i<a.length;i++){const d=Math.round((a[i]-b[i])*1e6);if(d)return d}return 0};
+function split(ids,key){const o=[...ids].sort((x,y)=>cmp(key(y),key(x))),out=[];
+ o.forEach(id=>{const l=out[out.length-1];if(l&&cmp(key(l[0]),key(id))==0)l.push(id);else out.push([id])});return out}
+/* ITTF 3.7.5: 동점자끼리의 경기만으로 승점 → 게임 득실률 → 점수 득실률 → 추첨 */
+let UNR=[];
+function tie(g,M,st){if(g.length<2)return g.slice();
+ const h=stat(g,M),next=p=>p.flatMap(x=>tie(x,M,st));
+ let p=split(g,i=>[h[i].pts]);if(p.length>1)return next(p);
+ p=split(g,i=>[R(h[i].sf,h[i].sa)]);if(p.length>1)return next(p);
+ const among=M.filter(m=>g.includes(m.i)&&g.includes(m.j)),need=among.some(m=>!(m.pa>0&&m.pb>0));
+ if(!need){p=split(g,i=>[R(h[i].pf,h[i].pa)]);if(p.length>1)return next(p)}
+ const ids=g.slice().sort((x,y)=>x-y),key=JSON.stringify([ids.map(tname),among]),saved=(cur().lot||{})[key];
+ if(saved)return saved.slice();
+ UNR.push({g:ids,need,key});return ids}
+/* 순위를 아직 못 가린 경우 안내 */
+function tieNote(){
+ let box=GC.querySelector(".tienote");
+ const bd=GC.querySelector("#bd").parentElement,pts=GC.querySelector("#mt").closest(".card");
+ if(!box){box=document.createElement("div");box.className="tienote";bd.after(box)}
+ const need=UNR.some(u=>u.need);
+ pts.classList.toggle("need-pts",need||pts.contains(document.activeElement));
+ box.innerHTML="";
+ UNR.forEach(u=>{
+  u.g.forEach(i=>{const c=GC.querySelector("#rk"+i);if(c){const m=document.createElement("small");m.textContent=u.need?" 점수필요":" 추첨필요";c.appendChild(m)}});
+  const d=document.createElement("div"),b=document.createElement("button"),g=gi;
+  d.textContent="⚠ "+u.g.map(tname).join(", ")+" 순위 미확정: "+(u.need?"서로 한 경기의 세트별 점수를 입력하세요. ":"모든 기록이 같아 추첨이 필요합니다. ");
+  b.type="button";b.textContent=u.need?"점수 입력하기":"추첨하기";
+  b.onclick=()=>{G(g);
+   if(u.need){const e=GC.querySelector("#mt").closest("details");e.open=true;e.scrollIntoView({block:"center"});return}
+   const o=u.g.slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+   (cur().lot=cur().lot||{})[u.key]=o;refresh()};
+  d.appendChild(b);box.appendChild(d)});
+}
+function refreshG(){const $=q;
+ const c=cur(),p=per(),n=c.n,tg=S.target,M=[];done=0;tot=n*(n-1)/2;
+ const used={};for(const g of grps()){const cc=S[S.mode+(g?"b":"")];for(let i=0;i<cc.n;i++)for(let k=0;k<p;k++){const nm=((cc.t[i]||{p:["",""]}).p[k]||"").trim();if(nm)used[nm]=(used[nm]||0)+1}}
+ $("ro").innerHTML=S.roster.filter(r=>!used[r.name]).map(r=>'<option value="'+esc(r.name)+'">부수 '+r.rank+"</option>").join("");
+ document.querySelectorAll(".nm").forEach(x=>x.classList.toggle("bad",(used[x.value.trim()]||0)>1));
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const k=i+"-"+j,r=c.r[k]||{};
+  const x=$("c"+i+"-"+j),y=$("c"+j+"-"+i);
+  if(x!==document.activeElement)x.value=r.a==null?"":r.a;
+  if(y!==document.activeElement)y.value=r.b==null?"":r.b;
+  const has=r.a!=null&&r.b!=null,ok=has&&(S.qt?r.a+r.b==3&&Math.min(r.a,r.b)>=0:Math.max(r.a,r.b)==tg&&Math.min(r.a,r.b)<tg);
+  x.classList.toggle("win",ok&&r.a>r.b);y.classList.toggle("win",ok&&r.b>r.a);
+  x.parentElement.classList.toggle("bad",has&&!ok);y.parentElement.classList.toggle("bad",has&&!ok);
+  x.parentElement.classList.toggle("need",r.a==null&&r.b!=null);y.parentElement.classList.toggle("need",r.b==null&&r.a!=null);
+  $("mn"+k).textContent=tname(i)+"  vs  "+tname(j);
+  const sm=setSum(r),ms=$("ms"+k);
+   ms.textContent=!sm.any?"":sm.ok?"합계 "+sm.pa+" : "+sm.pb:"⚠ 세트 점수가 대진표 결과와 맞지 않거나 덜 입력되었습니다.";
+   if(ok){done++;M.push({i,j,a:r.a,b:r.b,pa:sm.ok?sm.pa:0,pb:sm.ok?sm.pb:0})}}
+ const all=[...Array(n).keys()],st=stat(all,M);
+ UNR=[];
+ order_=split(all,i=>[st[i].pts]).flatMap(g=>g.length>1?tie(g,M,st):g);
+ if(!done)order_=[];
+  const rkm=rankNums(order_,UNR);
+ for(let i=0;i<n;i++){const s=st[i],pl=s.w+s.l>0,t=c.t[i],set=(id,v)=>{$(id+i).textContent=v};
+  set("w",pl?s.w+"승":"");set("l",pl?s.l+"패":"");set("wr",pl?Math.round(s.w/(n-1)*100)+"%":"");set("pt",pl?s.pts:"");
+  const rkn=order_.length&&pl?rkm[i]:"";set("rk",rkn===""?"":rkn+"위");$("rk"+i).classList.toggle("top3",rkn!==""&&rkn<=2);
+  set("sr",pl?R(s.sf,s.sa).toFixed(3):"");set("sf",pl?s.sf:"");set("sa",pl?s.sa:"");
+  let sum=0,ok=true,g="";
+  for(let k=0;k<p;k++){const nm=t.p[k].trim(),r=S.roster.find(x=>x.name==nm);
+   $("nn"+i+"-"+k).textContent=nm;$("pn"+i+"-"+k).textContent=nm;$("hn"+i+"-"+k).textContent=nm;
+   $("bu"+i+"-"+k).textContent=r?r.rank:"";if(r)sum+=r.rank;else ok=false;if(r&&r.grp&&!g)g=r.grp}
+  if(p==2)set("bs",ok?sum:"");set("gp",g)}
+ $("pg").textContent="(끝난 경기 "+done+" / "+tot+")";
+ if(!done)$("st").innerHTML='<p class="note">경기 결과를 넣으면 순위가 나옵니다.</p>';
+ else{let h="<table><thead><tr><th>순위</th><th>이름</th><th>승-패</th><th>승점</th><th>세트 득-실</th><th>세트득실률</th><th>점수 득-실</th><th>점수득실률</th></tr></thead><tbody>";
+  order_.forEach((i,x)=>{const s=st[i];h+="<tr><td"+(rkm[i]==1?' class="g1"':"")+">"+rkm[i]+"</td><td>"+esc(tname(i))+"</td><td>"+s.w+"-"+s.l+"</td><td>"+s.pts+"</td><td>"+s.sf+"-"+s.sa+"</td><td>"+R(s.sf,s.sa).toFixed(3)+"</td><td>"+s.pf+"-"+s.pa+"</td><td>"+R(s.pf,s.pa).toFixed(3)+"</td></tr>"});
+  $("st").innerHTML=h+'</tbody></table><p class="note">승점: 이기면 2점, 지면 1점. 같은 승점이면 동점자끼리의 경기만으로 승점 → 세트득실률 → 점수득실률 순서로 가리고, 모두 같으면 추첨합니다(ITTF 방식).</p>'}
+ if(done<tot)UNR=[];
+ tieNote();
+ RES[gi]={order:order_.slice(),rk:rkm,done,tot}}
+function refresh(){const k=gi;for(const g of grps()){G(g);refreshG()}G(k);if(S.qt){qxclean();qxnames()}save()}
+/* ---------- 선수명단 / 기록 ---------- */
+const RMQ=window.matchMedia("(max-width:700px)");RMQ.addEventListener("change",()=>roster());
+function roster(){
+ {const m=S.roster.filter(rmatch).length;$("rc").textContent=rq.trim()?"(검색 "+m+"명 / 총 "+S.roster.length+"명)":"(총 "+S.roster.length+"명)"}
+ const RH="<table><thead><tr><th>번호</th><th>이름</th><th>부수</th><th class='hg'>조</th><th>삭제</th></tr></thead><tbody>",rows=S.roster.map((r,i)=>[r,i]).filter(o=>rmatch(o[0])).map(o=>{const r=o[0],i=o[1];return "<tr><td>"+(i+1)+"</td><td>"+esc(r.name)+'</td><td><input type="number" data-ri="'+i+'" data-rf="rank" value="'+r.rank+'"></td><td class="hg"><input style="width:5em" data-ri="'+i+'" data-rf="grp" value="'+esc(r.grp||"")+'"></td><td><button data-rd="'+i+'">삭제</button></td></tr>'});const nc=RMQ.matches?1:3,h=Math.ceil(rows.length/nc);let tb="";for(let c=0;c<nc;c++)tb+=RH+rows.slice(c*h,(c+1)*h).join("")+"</tbody></table>";$("rl").innerHTML=S.roster.length?"<div class='r2' style='grid-template-columns:repeat("+nc+",minmax(0,1fr))'>"+tb+"</div>":'<p class="note">아직 선수가 없습니다.</p>'}
+function hist(){
+ const f=$("hf").value.trim(),H=S.hist.filter(x=>!f||x.name.includes(f)),sum={},byd={};let mx=0;
+ H.forEach(x=>{const m=sum[x.name]=sum[x.name]||{};m[x.rank]=(m[x.rank]||0)+1;if(x.rank>mx)mx=x.rank;
+  const d=x.d||"",o=byd[x.name]=byd[x.name]||{};(o[d]=o[d]||[]).push((x.mode=="d"?"복식 ":"")+(x.grp?x.grp+"조 ":"")+x.rank+"등")});
+ const dates=[...new Set(H.map(x=>x.d||""))].sort(),yrs=new Set(dates.map(d=>d.slice(0,4)));
+ const dl=d=>yrs.size>1?d.replace(/-/g,"/"):d.slice(5).replace("-","/");
+ const bu=n=>{const r=S.roster.find(o=>o.name==n);return r&&r.rank>0?r.rank:1e9};
+ const names=Object.keys(sum).sort((a,b)=>bu(a)-bu(b)||a.localeCompare(b,"ko"));
+ let h="<table><thead><tr><th>이름</th>";
+ dates.forEach(d=>h+="<th title='"+esc(d)+"'>"+esc(dl(d))+"</th>");
+ for(let k=1;k<=mx;k++)h+="<th"+(k==1?" class='ct'":"")+">"+k+"등</th>";
+ h+="</tr></thead><tbody>";
+ names.forEach(n=>{h+="<tr><td>"+esc(n)+"</td>";
+  dates.forEach(d=>h+="<td>"+((byd[n][d]||[]).join(", "))+"</td>");
+  for(let k=1;k<=mx;k++)h+="<td"+(k==1?" class='ct'":"")+">"+(sum[n][k]?sum[n][k]+"회":"")+"</td>";
+  h+="</tr>"});
+ $("hsum").innerHTML=names.length?h+"</tbody></table>":'<p class="note">기록이 없습니다.</p>'}
+/* ---------- 이벤트 ---------- */
+document.addEventListener("click",e=>{const g=e.target.closest("#gA,#gB");if(g)G(g.id=="gB"?1:0)},true);
+document.addEventListener("input",e=>{const t=e.target;if(t.id=="nT")G(0);else if(t.id=="nT2")G(1);else{const g=t.closest("#gA,#gB");if(g)G(g.id=="gB"?1:0)}},true);
+document.addEventListener("click",e=>{const b=e.target;
+ if(b.closest("#tabs")&&b.dataset.t){document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x==b));
+  $("tb").hidden=b.dataset.t!="b";$("ctl").hidden=b.dataset.t!="b";$("rs").hidden=b.dataset.t!="r";$("hs").hidden=b.dataset.t!="h";if(b.dataset.t=="h")hist();return}
+ if(b.closest("#sMode")&&b.dataset.v){if(S.qt){if(b.dataset.v=="d")return;S.qt=false}S.mode=b.dataset.v;board();return}
+ if(b.closest("#sFmt")&&b.dataset.v){S.target=+b.dataset.v;hdr();refresh();document.querySelectorAll("#sFmt button").forEach(x=>x.classList.toggle("on",+x.dataset.v==S.target));return}
+ if(b.classList.contains("pd")){const t=cur().t[b.dataset.i];t.pd[b.dataset.k]=t.pd[b.dataset.k]?0:1;b.classList.toggle("on",!!t.pd[b.dataset.k]);b.textContent=t.pd[b.dataset.k]?"○":"";save();return}
+ if(b.id=="rst"){ask("이 종목의 이름, 대진 결과, 참가비를 모두 지울까요?",()=>{[S.mode,S.mode+"b"].forEach(k=>{const c=S[k];c.t=[];c.r={}});board()},"초기화");return}
+ if(b.id=="rec"){const gs=grps().filter(g=>RES[g].order&&RES[g].order.length);if(!gs.length){ask("먼저 경기 결과를 입력하세요.");return}
+  if(gs.some(g=>RES[g].done<RES[g].tot)&&!recSure){ask("아직 끝나지 않은 경기가 있습니다. 그래도 기록할까요?",()=>{recSure=1;$("rec").click();recSure=0},"기록");return}
+  const d=new Date().toLocaleDateString("sv");
+  gs.forEach(g=>{const c=S[S.mode+(g?"b":"")];RES[g].order.forEach((i,x)=>c.t[i].p.slice(0,per()).forEach(nm=>{if(nm.trim())S.hist.push({d,mode:S.mode,fmt:S.target==3?"5전3승":"3전2승",name:nm.trim(),rank:RES[g].rk[i],team:c.n,grp:S.ab?(g?"B":"A"):""})}))});
+  save();ask(d+" 날짜로 순위기록에 저장했습니다.");return}
+ if(b.id=="ra"){const n=$("rn").value.trim();if(!n)return;if(S.roster.some(r=>r.name==n)){ask("이미 있는 이름입니다.");return}
+  S.roster.push({name:n,rank:+$("rr").value||0,grp:$("rg").value.trim()});$("rn").value=$("rr").value=$("rg").value="";roster();refresh();return}
+ if(b.id=="rb"){openBulk();return}
+ if(b.id=="dr"){setDraw(!dm);return}
+ if(b.id=="drc"){$("dl").innerHTML="";return}
+ if(b.id=="asv"){asvClick();return}
+ if(b.id=="ab"){S.ab=!S.ab;board();return}
+ if(b.id=="qt"){S.qt=!S.qt;if(S.qt)S.mode="d";board();return}
+ if(b.id=="stt"){if(gi)S.sf2=!S.sf2;else S.sf=!S.sf;stf();save();return}
+ if(b.id=="qb"){rq=$("rq").value;roster();return}
+ if(b.id=="sa"||b.id=="sd"){const d=b.id=="sa"?1:-1;S.roster.sort((x,y)=>d*x.name.localeCompare(y.name,"ko"));roster();refresh();return}
+ if(b.dataset.rd!=null){S.roster.splice(+b.dataset.rd,1);roster();refresh();return}
+ if(b.id=="hc"){ask("순위 기록을 모두 지울까요?",()=>{S.hist=[];hist();save()},"모두 지우기")}});
+let cp=null,qcp=null,qxWins=3,pf=null,recSure=0,nc=null,QM=false;
+let rq="",pbPos=null,pbSize=null,dm=false,dcur=null,dx0=0,dy0=0;
+let pt=null,ST={},mvd=0;
+/* ---------- 선수명단·대진결과·순위기록 JSON 자동저장 ---------- */
+const idb=(m,k,v)=>new Promise((res,rej)=>{const r=indexedDB.open("ttRosterFS",1);r.onupgradeneeded=()=>r.result.createObjectStore("h");r.onerror=()=>rej(r.error);r.onsuccess=()=>{const t=r.result.transaction("h",m=="get"?"readonly":"readwrite"),o=t.objectStore("h"),q=m=="get"?o.get(k):m=="put"?o.put(v,k):o.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}});
+function dataForFile(){return {
+ "선수명단":S.roster.map(r=>({"이름":String(r.name||""),"부수":Number(r.rank)||0})),
+ "대진표":{"종목":S.mode,"경기방식":S.target,"AB조":!!S.ab,"단식A":S.s,"복식A":S.d,"단식B":S.sb,"복식B":S.db},
+ "순위기록":Array.isArray(S.hist)?S.hist:[],
+ "분기대회":{"사용":!!S.qt,"팀수":S.q.n,"팀":S.q.t,"시합":S.qx}
+};}
+function saveStatus(msg){const e=$("saveStatus");if(e)e.textContent=msg||"";}
+function asvView(){const b=$("asv"),l=$("loadRoster");if(!window.showSaveFilePicker||!window.showOpenFilePicker||window.self!==window.top){b.hidden=true;l.hidden=true;saveStatus("이 브라우저에서는 파일 저장 기능을 사용할 수 없습니다.");return}b.hidden=false;l.hidden=false;b.textContent=FH?"저장 연결됨 ✓":"저장 위치 지정";b.classList.toggle("on",!!FH);l.classList.toggle("on",!!FH);b.title=FH?"1분마다 선수명단, 대진결과, 순위기록을 덮어쓰기 저장합니다.":"탁구기록.json을 저장할 문서 폴더를 선택하세요.";}
+async function fwrite(){if(!FH||fbusy)return;fbusy=true;try{const w=await FH.createWritable();await w.write(JSON.stringify(dataForFile(),null,2));await w.close();lastW=new Date();saveStatus("자동저장 완료: "+lastW.toLocaleTimeString("ko-KR"));}catch(e){saveStatus("자동저장 실패. [저장 위치 지정]을 다시 눌러 주세요.");FH=null;asvView()}finally{fbusy=false}}
+async function chooseSaveFile(){try{let h=FH0;if(h){const p=await h.requestPermission({mode:"readwrite"});if(p!=="granted")h=null}if(!h)h=await showSaveFilePicker({suggestedName:"탁구기록.json",types:[{description:"탁구 기록 파일",accept:{"application/json":[".json"]}}]});FH=h;FH0=h;await idb("put","fh",h).catch(()=>{});await fwrite();asvView();saveStatus("저장 파일 연결 완료. 1분마다 자동으로 덮어씁니다.");}catch(e){if(!e||e.name!=="AbortError")saveStatus("저장 위치를 지정하지 못했습니다: "+((e&&e.message)||e));}}
+async function loadRosterFile(){try{const [h]=await showOpenFilePicker({multiple:false,types:[{description:"탁구 기록 파일",accept:{"application/json":[".json"]}}]});const f=await h.getFile(),j=JSON.parse(await f.text());const permission=await h.requestPermission({mode:"readwrite"});if(permission==="granted"){FH=h;FH0=h;await idb("put","fh",h).catch(()=>{});asvView()}const list=Array.isArray(j)?j:j&&Array.isArray(j["선수명단"])?j["선수명단"]:null;if(!list)throw new Error("선수명단 항목을 찾을 수 없습니다.");const clean=list.filter(x=>x&&String(x["이름"]??x.name??"").trim()).map(x=>({name:String(x["이름"]??x.name).trim(),rank:Number(x["부수"]??x.rank)||0,grp:String(x.grp||"")}));S.roster=clean;
+ const g=j["대진표"];
+ if(g){S.mode=g["종목"]==="d"?"d":"s";S.target=Number(g["경기방식"])===2?2:3;S.ab=!!g["AB조"];
+  const clone=x=>x&&typeof x==="object"?JSON.parse(JSON.stringify(x)):null;
+  if(g["단식A"])S.s=clone(g["단식A"]);if(g["복식A"])S.d=clone(g["복식A"]);if(g["단식B"])S.sb=clone(g["단식B"]);if(g["복식B"])S.db=clone(g["복식B"]);
+ }
+ const qq=j["분기대회"];if(qq&&Array.isArray(qq["팀"])){S.q={n:+qq["팀수"]||10,t:JSON.parse(JSON.stringify(qq["팀"]))};S.qt=!!qq["사용"];if(Array.isArray(qq["시합"]))S.qx=qq["시합"];qens();qxens();if(S.qt)S.mode="d"}else if(g)S.qt=false;
+ if(Array.isArray(j["순위기록"]))S.hist=j["순위기록"];
+ S.s=S.s||{n:3,t:[],r:{}};S.d=S.d||{n:3,t:[],r:{}};S.sb=S.sb||{n:3,t:[],r:{}};S.db=S.db||{n:3,t:[],r:{}};S.hist=S.hist||[];
+ rq="";$("rq").value="";$("sMode").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===S.mode));$("sFmt").querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.v===S.target));$("nT").value=cur().n;hdr();roster();stf();board();hist();save();saveStatus(clean.length+"명의 선수명단"+(g?", 대진결과":"")+(Array.isArray(j["순위기록"])?", 순위기록":"")+"을 불러왔습니다."+(FH?" 1분마다 이 파일에 자동 저장됩니다.":" 자동저장은 [저장 위치 지정]에서 연결해 주세요."));}catch(e){if(!e||e.name!=="AbortError")saveStatus("불러오기에 실패했습니다: "+((e&&e.message)||e));}}
+$("asv").addEventListener("click",chooseSaveFile);
+$("loadRoster").addEventListener("click",loadRosterFile);
+setInterval(()=>{if(FH)fwrite()},60000);
+function applyData(d){S=d;S.roster=S.roster||[];S.hist=S.hist||[];S.mode=S.mode||"s";S.target=S.target||3;for(const k of["s","d","sb","db"])S[k]=S[k]||{n:3,t:[],r:{}};rq="";G(0);roster();stf();board();if(!$("hs").hidden)hist()}
+const FT=new Map();
+function flash(td,c){clearTimeout(FT.get(td));td.classList.remove("fl5","fl5b");td.classList.add(c);FT.set(td,setTimeout(()=>{td.classList.remove(c);FT.delete(td)},5000))}
+function flashPair(i,j){[[i,j,"fl5"],[j,i,"fl5b"]].forEach(a=>{const e=GC.querySelector("#c"+a[0]+"-"+a[1]);if(e)flash(e.parentElement,a[2])})}
+function stf(){for(const g of [0,1]){const c=document.getElementById(g?"gB":"gA"),f=g?S.sf2:S.sf,st=c.querySelector("#st"),tt=c.querySelector("#stt");if(st)st.hidden=!!f;if(tt)tt.textContent=f?"펼치기":"접기"}}
+function swapTo(t){if(pt!=t){if(pt)ST[pt]={p:pbPos,s:pbSize};pbPos=(ST[t]||{}).p||null;pbSize=(ST[t]||{}).s||null;pt=t}}
+function applyG(pb){if(pbPos){pb.style.left=pbPos.l+"px";pb.style.top=pbPos.t+"px";pb.style.right="auto";pb.style.bottom="auto";pb.style.width=pbPos.w+"px";pb.style.maxHeight=(innerHeight-pbPos.t-10)+"px"}if(pbSize){pb.classList.add("sized");pb.style.width=pbSize.w+"px";pb.style.height=pbSize.h+"px";pb.style.maxHeight="none";pb.style.right="auto"}}
+function setDraw(v){dm=v;$("dz").hidden=!v;$("dr").classList.toggle("on",v);$("dr").textContent=v?"그리기 끝":"그리기"}
+function dupd(e){Object.assign(dcur.style,{left:Math.min(dx0,e.pageX)+"px",top:Math.min(dy0,e.pageY)+"px",width:Math.abs(e.pageX-dx0)+"px",height:Math.abs(e.pageY-dy0)+"px"})}
+$("dz").onpointerdown=e=>{e.preventDefault();$("dz").setPointerCapture(e.pointerId);dx0=e.pageX;dy0=e.pageY;dcur=document.createElement("div");dcur.className="rc";$("dl").appendChild(dcur);dupd(e)};
+$("dz").onpointermove=e=>{if(dcur)dupd(e)};
+$("dz").onpointerup=e=>{if(dcur){if(parseInt(dcur.style.width)<4||parseInt(dcur.style.height)<4)dcur.remove();dcur=null}};function rmatch(r){const q=rq.trim();return !q||r.name.includes(q)||String(r.rank)==q.replace(/부$/,"")}
+function bkParse(t){const o=[];t.split(/\r?\n/).forEach(l=>{const a=(l.includes("\t")?l.split("\t"):l.trim().split(/[,\s]+/)).map(x=>x.trim()).filter(Boolean);if(!a[0]||a[0]=="이름")return;o.push({name:a[0],rank:parseInt(a[1])||0,grp:a[2]||""})});return o}
+function bkc(){const e=$("bkn"),t=$("bk");if(e&&t)e.textContent=bkParse(t.value).length+"명 인식됨"}
+function openBulk(){cp=null;qcp=null;pf=null;nc=null;$("pb").innerHTML="<h3>한꺼번에 추가</h3><p class='note'>엑셀에서 이름과 부수 칸을 드래그해서 복사(Ctrl+C)한 뒤, 아래 칸을 누르고 붙여넣기(Ctrl+V)를 하세요. 휴대폰은 칸을 길게 눌러 붙여넣으세요.</p><textarea id='bk' rows='8' style='width:100%;min-width:260px;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px'></textarea><p class='note' id='bkn'>0명 인식됨</p><p style='text-align:center'><button data-pv='bpaste'>클립보드에서 붙여넣기</button> <button class='on' data-pv='badd'>추가</button> <button data-pv='c'>닫기</button></p>";$("pop").hidden=false;$("bk").focus()}
+async function bkPaste(){try{$("bk").value=await navigator.clipboard.readText();bkc()}catch(e){$("bkn").textContent="자동 붙여넣기가 막혀 있습니다. 위 칸을 누르고 Ctrl+V로 붙여넣으세요."}}
+function bkAdd(){const L=bkParse($("bk").value);let ad=0,dp=0;L.forEach(x=>{if(S.roster.some(r=>r.name==x.name))dp++;else{S.roster.push(x);ad++}});S.roster.sort((x,y)=>x.name.localeCompare(y.name,"ko"));roster();refresh();$("bkn").textContent=ad+"명 추가"+(dp?", 이미 있는 "+dp+"명은 건너뜀":"")+".";if(ad)$("bk").value=""}
+document.addEventListener("input",e=>{if(e.target.id=="bk")bkc()});
+function prv(i,k){k--;if(k<0){k=(QM?6:per())-1;i--}return i>=0?[i,k]:null}
+function nxt(i,k){k++;if(k>=(QM?6:per())){k=0;i++}return i<(QM?S.q.n:cur().n)?[i,k]:null}
+function setNm(i,k,v){const el=QM?document.querySelector('.qn[data-i="'+i+'"][data-k="'+k+'"]'):GC.querySelector('.nm[data-i="'+i+'"][data-k="'+k+'"]');if(el)el.value=v}
+function openNP(i,k,m){if(m!==undefined)QM=!!m;swapTo("np");nc=[i,k];const c=cur(),p=QM?6:per(),used={},ttl=QM?(i+1)+"팀 팀원"+(k+1):(AB()?gn(gi):"")+(i+1)+"번 "+(p==2?"선수"+(k+1):"선수");
+ if(QM)S.q.t.slice(0,S.q.n).forEach(t=>t.p.forEach(nm=>{if(nm.trim())used[nm.trim()]=1}));else for(const g of grps()){S[S.mode+(g?"b":"")].t.forEach(t=>t.p.slice(0,p).forEach(nm=>{if(nm.trim())used[nm.trim()]=1}))}
+ document.querySelectorAll(".nm.sel,.qn.sel").forEach(x=>x.classList.remove("sel"));
+ const el=QM?document.querySelector('.qn[data-i="'+i+'"][data-k="'+k+'"]'):GC.querySelector('.nm[data-i="'+i+'"][data-k="'+k+'"]');if(el){el.classList.add("sel");el.scrollIntoView({block:"nearest",inline:"nearest"})}
+ const L=S.roster.map((r,x)=>({r,x}));
+ $("pb").innerHTML="<h3>✥ "+ttl+" 선택</h3><p style='text-align:center'><button data-pv='nup'>▲ 위 칸</button> <button data-pv='ndn'>▼ 아래 칸</button></p>"+(L.length?"<div class='nlg'>"+L.map(o=>"<button data-nm='"+o.x+"'"+(used[o.r.name.trim()]?" class='used'":"")+">"+esc(o.r.name)+" "+o.r.rank+"부</button>").join("")+"</div>":"<p class='note'>고를 수 있는 선수가 없습니다. 선수명단·부수 탭에서 선수를 추가하세요.</p>")+"<p style='text-align:center'><button data-pv='nclr'>이 칸 지우기</button> <button data-pv='c'>닫기</button></p><div id='rsz' title='끌어서 크기 조절'></div>";
+ cp=null;qcp=null;pf=null;$("pop").hidden=false;
+ const th=QM?$("qp"):GC.querySelector("#hn1-0"),pb=$("pb"),L0=th?th.getBoundingClientRect().left:20;let w=Math.min(520,innerWidth-L0-8);if(w<280)w=Math.min(280,innerWidth-16);if(QM)w=Math.max(280,Math.min(520,L0-16,innerWidth-16));
+ $("pop").classList.add("np");
+ if(innerWidth<700){pb.style.left="8px";pb.style.right="8px";pb.style.top="auto";pb.style.bottom="8px";pb.style.maxHeight="48vh";if(el){const r=el.getBoundingClientRect();if(r.bottom>innerHeight*0.5-20||r.top<60)window.scrollBy(0,r.top-innerHeight*0.2)}}
+ else{pb.style.left=(QM?Math.max(8,Math.min(L0-w-8,innerWidth-w-8)):Math.max(8,Math.min(L0,innerWidth-w-8)))+"px";pb.style.top="70px";pb.style.width=w+"px";pb.style.maxHeight="calc(100vh - 80px)"}
+ if(pbPos){pb.style.left=pbPos.l+"px";pb.style.top=pbPos.t+"px";pb.style.right="auto";pb.style.bottom="auto";pb.style.width=pbPos.w+"px";pb.style.maxHeight=(innerHeight-pbPos.t-10)+"px"}
+ if(pbSize){pb.classList.add("sized");pb.style.width=pbSize.w+"px";pb.style.height=pbSize.h+"px";pb.style.maxHeight="none";pb.style.right="auto"}}
+function openPick(){const d=S.mode=="d",pk=S.pk||[];
+ if(!S.roster.length)$("pb").innerHTML="<h3>선수명단이 비어 있습니다</h3><p class='note'>선수명단·부수 탭에서 먼저 선수를 추가하세요.</p><p style='text-align:center'><button data-pv='c'>닫기</button></p>";
+ else $("pb").innerHTML="<h3>✥ 랜덤매칭 ("+(d?"복식":"단식")+") - 선수를 체크하세요</h3><div class='pkl'>"+S.roster.map((r,i)=>"<label class='pki'><input type='checkbox' class='ck' data-ci='"+i+"'"+(pk.includes(r.name)?" checked":"")+"><span>"+esc(r.name)+"</span><span>"+r.rank+"부</span></label>").join("")+"</div><p class='note' id='pkn'></p><p style='text-align:center'><button class='on' data-pv='go'>입력</button> <button data-pv='all'>전체 선택</button> <button data-pv='none'>전체 해제</button> <button data-pv='c'>닫기</button></p><div id='rsz' title='끌어서 크기 조절'></div>";
+ cp=null;qcp=null;pf=null;$("pop").hidden=false;
+ if(S.roster.length){swapTo("pk");const pb=$("pb"),w=Math.min(420,innerWidth-24);$("pop").classList.add("pkm");pb.style.width=w+"px";pb.style.left=Math.max(8,(innerWidth-w)/2)+"px";pb.style.top="40px";pb.style.maxHeight="calc(100vh - 60px)";applyG(pb)}
+ pkc()}
+function sp2(m,d){if(!AB())return[m,0];const a=Math.min(m,d?Math.ceil(m/4)*2:Math.ceil(m/2));return[a,m-a]}
+function pkc(){const e=$("pkn");if(!e)return;const n=document.querySelectorAll(".ck:checked").length,d=S.mode=="d",tm=x=>Math.max(3,d?Math.ceil(x/2):x);
+ if(AB()){const z=sp2(n,d);e.textContent="선택 "+n+"명 → A조 "+tm(z[0])+"팀, B조 "+tm(z[1])+"팀 (부수 높은 쪽 절반이 A조)"}
+ else e.textContent="선택 "+n+"명 → "+tm(n)+"팀"+(d?" (부수 높은 순으로 앞칸, 짝은 나머지 중 무작위)":" (부수 높은 순서대로)")}
+function fillG(g,names,d){const c=S[S.mode+(g?"b":"")],T=d?Math.ceil(names.length/2):names.length,pm={};
+ c.t.forEach(t=>t.p.forEach((nm,k)=>{if(nm.trim()&&t.pd[k])pm[nm.trim()]=1}));
+ const heads=names.slice(0,T),rest=names.slice(T);
+ for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}
+ c.n=Math.max(3,T);c.t=[];c.r={};const k0=gi;G(g);ensure();G(k0);
+ for(let i=0;i<T;i++){const nm=d?[heads[i],rest[i]||""]:[heads[i],""];c.t[i].p=nm;c.t[i].pd=nm.map(x=>pm[x]?1:0)}}
+function goPick(){
+ const ix=[...document.querySelectorAll(".ck")].filter(x=>x.checked).map(x=>S.roster[+x.dataset.ci]);
+ if(!ix.length){$("pkn").textContent="선수를 먼저 체크하세요.";return}
+ const d=S.mode=="d",L=ix.map((r,k)=>({r,k})).sort((a,b)=>a.r.rank-b.r.rank||a.k-b.k).map(o=>o.r.name),z=sp2(L.length,d);
+ if((d?Math.ceil(z[0]/2):z[0])>50||(d?Math.ceil(z[1]/2):z[1])>50){$("pkn").textContent="한 조는 최대 50팀까지입니다. 체크한 인원을 줄이세요.";return}
+ S.pk=ix.map(r=>r.name);
+ if(AB()){fillG(0,L.slice(0,z[0]),d);fillG(1,L.slice(z[0]),d)}else fillG(0,L,d);
+ $("pop").hidden=true;board()}
+document.addEventListener("change",e=>{if(e.target.classList.contains("ck"))pkc()});
+function ask(msg,fn,yes){pf=fn||null;$("pb").innerHTML="<h3>"+msg+"</h3><p style='text-align:center'>"+(fn?"<button class='on' data-pv='y'>"+(yes||"확인")+"</button> ":"")+"<button data-pv='c'>"+(fn?"취소":"확인")+"</button></p>";$("pop").hidden=false}
+function openPop(k,f){const q=k.split("-").map(Number),i=q[0],j=q[1],t=S.target,o=[];cp=q;qcp=null;pf=null;document.querySelectorAll(".pcell").forEach(x=>x.classList.remove("pcell"));{const ce=GC.querySelector("#c"+i+"-"+j);if(ce)ce.parentElement.classList.add("pcell")}document.querySelectorAll(".pcell2").forEach(x=>x.classList.remove("pcell2"));{const c2=GC.querySelector("#c"+j+"-"+i);if(c2)c2.parentElement.classList.add("pcell2")}
+ const BF=true;if(S.qt)o.push("3:0","2:1","0:3","1:2");else if(BF){for(let x=0;x<t;x++)o.push(t+":"+x);for(let x=0;x<t;x++)o.push(x+":"+t)}else for(let x=0;x<=t;x++)o.push(x);
+ $("pb").innerHTML="<h3 class='vsh'><div class='vst'>✥ "+(AB()?gn(gi).trim():"")+"</div><div class='vsr'><div class='tbx'>"+tnv(i)+"</div><div class='vsc'>:</div><div class='tbx'>"+tnv(j)+"</div></div></h3>"+(f!=null?"<p class='note' style='text-align:center'>먼저 눌러진 숫자: "+f+"</p>":"")+"<div class='pg'"+(BF?" style='display:grid;grid-template-columns:repeat("+(S.qt?2:t)+",auto)'":"")+">"+o.map((v,ix)=>(BF&&ix==0?"<div class='pgl'>이긴 경우</div>":"")+(BF&&ix==(S.qt?2:t)?"<div class='pgl'>진 경우</div>":"")+"<button data-pv='"+v+"'"+(v===f?" class='pressed'":"")+">"+v+"</button>").join("")+"</div><p style='text-align:center'><button data-pv='x'>지우기</button> <button data-pv='c'>닫기</button></p>";
+ $("pop").hidden=false;
+ swapTo("pd");{const pb=$("pb");pb.removeAttribute("style");pb.classList.remove("sized");$("pop").classList.add("pdm");pb.style.left=Math.max(8,(innerWidth-pb.offsetWidth)/2)+"px";pb.style.top=Math.max(8,(innerHeight-pb.offsetHeight)/2)+"px";applyG(pb)}}
+
+/* ---------- 분기대회 A팀 vs B팀 시합 전용 점수 팝업 (3전2승 / 5전3승 / 7전4승) ---------- */
+function qxPlayers(g,i){
+ const t=S[g?"db":"d"].t[i];
+ if(!t)return[(i+1)+"팀"];
+ const a=t.p.slice(0,2).map(x=>x.trim()).filter(Boolean);
+ return a.length?a:[(i+1)+"팀"];
+}
+function qxMatchLabel(idx){
+ qxens();
+ const oA=RES[0]&&RES[0].order,oB=RES[1]&&RES[1].order;
+ const aList=(oA&&oA[idx]!=null)?qxPlayers(0,oA[idx]):["A팀 "+(idx+1)+"위"];
+ const bList=(oB&&oB[idx]!=null)?qxPlayers(1,oB[idx]):["B팀 "+(idx+1)+"위"];
+ return {
+  rankLabel:(idx+1)+"위 시합",
+  aList,
+  bList,
+  aName:aList.join(" / "),
+  bName:bList.join(" / ")
+ };
+}
+function renderQxPopContent(){
+ if(qcp==null)return;
+ const idx=qcp,w=qxWins,info=qxMatchLabel(idx),curRow=S.qx[idx]||{a:"",b:""};
+ const winOpts=[],loseOpts=[];
+ for(let x=0;x<w;x++)winOpts.push(w+":"+x);
+ for(let x=0;x<w;x++)loseOpts.push(x+":"+w);
+ const curPair=(curRow.a!==""&&curRow.b!=="")?(curRow.a+":"+curRow.b):"";
+ const aBoxHtml=info.aList.map(p=>"<span class='tnp'>"+esc(p)+"</span>").join("");
+ const bBoxHtml=info.bList.map(p=>"<span class='tnp'>"+esc(p)+"</span>").join("");
+ $("pb").innerHTML=
+  "<h3 class='vsh'><div class='vst'>✥ A팀 vs B팀 시합 ("+esc(info.rankLabel)+")</div><div class='vsr'><div class='tbx'>"+aBoxHtml+"</div><div class='vsc'>:</div><div class='tbx'>"+bBoxHtml+"</div></div></h3>"+
+  "<div class='qx-fmt-bar' role='group' aria-label='경기 방식 선택'>"+
+   "<button type='button' data-qxfmt='2'"+(w===2?" class='on'":"")+">3전2승</button>"+
+   "<button type='button' data-qxfmt='3'"+(w===3?" class='on'":"")+">5전3승</button>"+
+   "<button type='button' data-qxfmt='4'"+(w===4?" class='on'":"")+">7전4승</button>"+
+  "</div>"+
+  "<p class='qx-match-preview'>현재 점수: "+(curPair||"미입력")+"</p>"+
+  "<div class='pg' style='display:grid;grid-template-columns:repeat("+w+",auto)'>"+
+   "<div class='pgl'>A팀 이긴 경우</div>"+
+   winOpts.map(v=>"<button type='button' data-qxpv='"+v+"'"+(v===curPair?" class='pressed'":"")+">"+v+"</button>").join("")+
+   "<div class='pgl'>B팀 이긴 경우</div>"+
+   loseOpts.map(v=>"<button type='button' data-qxpv='"+v+"'"+(v===curPair?" class='pressed'":"")+">"+v+"</button>").join("")+
+  "</div>"+
+  "<p style='text-align:center;margin-top:12px'><button type='button' data-qxpv='x'>지우기</button> <button type='button' data-qxpv='c'>닫기</button></p>";
+}
+function openQxPop(idx){
+ qxens();
+ cp=null;pf=null;qcp=idx;
+ const curRow=S.qx[idx]||{a:"",b:""};
+ if(curRow.a!==""&&curRow.b!==""){
+  const mx=Math.max(Number(curRow.a),Number(curRow.b));
+  if(mx===2||mx===3||mx===4)qxWins=mx;
+ }else{
+  qxWins=3;
+ }
+ renderQxPopContent();
+ $("pop").hidden=false;
+ swapTo("qxpd");
+ const pb=$("pb");
+ pb.removeAttribute("style");pb.classList.remove("sized");
+ $("pop").classList.add("pdm");
+ pb.style.left=Math.max(8,(innerWidth-pb.offsetWidth)/2)+"px";
+ pb.style.top=Math.max(8,(innerHeight-pb.offsetHeight)/2)+"px";
+ applyG(pb);
+}
+
+document.addEventListener("click",e=>{const b=e.target;
+ if(b.id=="pop"&&mvd){mvd=0;return}
+ if(!b.classList.contains("nm")&&!b.classList.contains("qn")&&!b.closest("#pb")&&document.querySelector(".nm.sel,.qn.sel")){document.querySelectorAll(".nm.sel,.qn.sel").forEach(x=>x.classList.remove("sel"));nc=null;if(b.id=="pop"||$("pb").querySelector("[data-pv='nclr']"))$("pop").hidden=true}
+ if(b.id=="pick"){openPick();return}
+ if(b.classList.contains("nm")){openNP(+b.dataset.i,+b.dataset.k,false);return}
+ if(b.classList.contains("qn")){openNP(+b.dataset.i,+b.dataset.k,true);return}
+ if(b.dataset.nm!=null&&nc){if(b.classList.contains("used")){dupMsg();return}const c=QM?S.q:cur(),i=nc[0],k=nc[1],nm=S.roster[+b.dataset.nm].name;c.t[i].p[k]=nm;setNm(i,k,nm);if(QM)qrefresh();else refresh();const nx=QM?qnext(i):nxt(i,k);if(nx)openNP(nx[0],nx[1]);else openNP(i,k);return}
+ if(b.dataset.n){const c=cur(),v=Math.max(3,Math.min(50,c.n+(+b.dataset.n)));if(v!=c.n){c.n=v;board()}$("nsv").textContent=v+"팀";return}
+ if(b.dataset.c){if(document.activeElement)document.activeElement.blur();openPop(b.dataset.c);return}
+ if(b.dataset&&b.dataset.x!=null&&b.dataset.f&&b.closest("#qxt")){if(document.activeElement)document.activeElement.blur();openQxPop(+b.dataset.x);return}
+ if(b.dataset.qxfmt){qxWins=+b.dataset.qxfmt;renderQxPopContent();return}
+ if(b.dataset.qxpv){
+  if(qcp!=null&&b.dataset.qxpv!=="c"){
+   qxens();
+   if(b.dataset.qxpv==="x"){S.qx[qcp]={a:"",b:""}}
+   else{const parts=b.dataset.qxpv.split(":");S.qx[qcp]={a:parts[0],b:parts[1]}}
+   qxclean();qxrender();save();
+  }
+  $("pop").hidden=true;qcp=null;return}
+ if(b.dataset.pv){if(b.dataset.pv=="y"){const f=pf;pf=null;$("pop").hidden=true;if(f)f();return}
+  if(b.dataset.pv=="all"||b.dataset.pv=="none"){document.querySelectorAll(".ck").forEach(x=>x.checked=b.dataset.pv=="all");pkc();return}
+  if(b.dataset.pv=="bpaste"){bkPaste();return}
+  if(b.dataset.pv=="badd"){bkAdd();return}
+  if(b.dataset.pv=="go"){goPick();return}
+  if((b.dataset.pv=="nup"||b.dataset.pv=="ndn")&&nc){const t=b.dataset.pv=="ndn"?nxt(nc[0],nc[1]):prv(nc[0],nc[1]);if(t)openNP(t[0],t[1]);return}
+  if(b.dataset.pv=="nclr"&&nc){if(QM){S.q.t[nc[0]].p[nc[1]]="";setNm(nc[0],nc[1],"");qrefresh()}else{cur().t[nc[0]].p[nc[1]]="";setNm(nc[0],nc[1],"");refresh()}openNP(nc[0],nc[1]);return}
+  let nx=null,nf=null;if(b.dataset.pv!="c"&&cp){const i=cp[0],j=cp[1],k=Math.min(i,j)+"-"+Math.max(i,j),c=cur(),r=c.r[k]=c.r[k]||{};
+  if(b.dataset.pv=="x"){r.a=null;r.b=null}else if(b.dataset.pv.includes(":")){const z=b.dataset.pv.split(":").map(Number),me=i<j?"a":"b",ot=i<j?"b":"a";r[me]=z[0];r[ot]=z[1];flashPair(i,j)}else{const v=+b.dataset.pv,me=i<j?"a":"b",ot=i<j?"b":"a";r[me]=v;if(r[ot]==null){nx=j+"-"+i;nf=v}}}
+  $("pop").hidden=true;cp=null;if(document.activeElement)document.activeElement.blur();refresh();if(nx)openPop(nx,nf);return}
+ if(b.id=="pop"&&!$("pb").querySelector("[data-pv='nclr'],[data-pv='go'],#bk")){$("pop").hidden=true;cp=null;qcp=null;return}
+});
+document.addEventListener("input",e=>{const b=e.target,c=cur();
+ if(b.classList.contains("nm")){c.t[b.dataset.i].p[b.dataset.k]=b.value;refresh()}
+ else if(b.dataset.c){const q=b.dataset.c.split("-").map(Number),i=q[0],j=q[1],k=Math.min(i,j)+"-"+Math.max(i,j),r=c.r[k]=c.r[k]||{};
+  r[i<j?"a":"b"]=b.value===""?null:+b.value;refresh()}
+ else if(b.dataset.sm){const r=c.r[b.dataset.sm]=c.r[b.dataset.sm]||{},s=+b.dataset.si;r.sp=r.sp||[];
+   for(let t=0;t<=s;t++)r.sp[t]=r.sp[t]||[null,null];r.sp[s][+b.dataset.sf]=b.value===""?null:+b.value;refresh()}
+ else if(b.dataset.m){const r=c.r[b.dataset.m]=c.r[b.dataset.m]||{};r[b.dataset.f]=b.value===""?null:+b.value;refresh()}
+ else if(b.id=="nT"||b.id=="nT2"){if(+b.value>=3){c.n=Math.min(50,+b.value);board();b.focus();$("nsv").textContent=c.n+"팀"}}
+ else if(b.dataset.ri!=null){const r=S.roster[b.dataset.ri];r[b.dataset.rf]=b.dataset.rf=="rank"?+b.value||0:b.value;refresh()}
+ else if(b.id=="hf")hist()});
+["nT","nT2"].forEach(id=>{const el=$(id);el.addEventListener("focus",()=>{G(id=="nT2"?1:0);$("nsv").textContent=cur().n+"팀";$("nsp").hidden=false});el.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==el)$("nsp").hidden=true},200))});
+$("nsp").addEventListener("mousedown",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.shiftKey||e.key.toLowerCase()!="z")return;const t=e.target;if(t.matches&&t.matches("textarea,input:not([readonly])"))return;const l=$("dl").lastElementChild;if(l){l.remove();e.preventDefault()}});
+document.addEventListener("keydown",e=>{if(e.key!="Escape")return;if(dm)setDraw(false);document.querySelectorAll(".nm.sel,.qn.sel").forEach(x=>x.classList.remove("sel"));nc=null;cp=null;qcp=null;pf=null;$("pop").hidden=true});
+["rn","rr","rg"].forEach(id=>$(id).addEventListener("keyup",e=>{if(e.key=="Enter"){$("ra").click();$("rn").focus()}}));
+document.addEventListener("pointerdown",()=>{mvd=0},true);
+document.addEventListener("pointerdown",e=>{if(e.target.id!="rsz")return;const pb=$("pb"),r=pb.getBoundingClientRect(),x0=e.clientX,y0=e.clientY;e.preventDefault();
+ pb.classList.add("sized");pb.style.maxHeight="none";pb.style.left=r.left+"px";pb.style.top=r.top+"px";pb.style.right="auto";pb.style.bottom="auto";pbPos={l:r.left,t:r.top,w:r.width};
+ const mv=ev=>{const w=Math.max(240,Math.min(innerWidth-r.left-4,r.width+ev.clientX-x0)),h=Math.max(180,Math.min(innerHeight-r.top-4,r.height+ev.clientY-y0));pb.style.width=w+"px";pb.style.height=h+"px";pbSize={w,h};pbPos.w=w;mvd=1};
+ const up=()=>{document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up)};
+ document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up)});
+document.addEventListener("pointerdown",e=>{const h=e.target.closest("#pop.np #pb h3,#pop.pkm #pb h3,#pop.pdm #pb h3");if(!h)return;const pb=$("pb"),r=pb.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;e.preventDefault();
+ const mv=ev=>{const l=Math.max(0,Math.min(innerWidth-60,ev.clientX-dx)),t=Math.max(0,Math.min(innerHeight-40,ev.clientY-dy));pb.style.left=l+"px";pb.style.top=t+"px";pb.style.right="auto";pb.style.bottom="auto";pb.style.width=r.width+"px";pb.style.maxHeight=(innerHeight-t-10)+"px";pbPos={l,t,w:r.width};mvd=1};
+ const up=()=>{document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up)};
+ document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up)});
+new MutationObserver(()=>{if($("pop").hidden)document.querySelectorAll(".pcell,.pcell2").forEach(x=>x.classList.remove("pcell","pcell2"))}).observe($("pop"),{attributes:true,attributeFilter:["hidden"]});
+new MutationObserver(()=>{const p=$("pb"),n=p.querySelector("[data-pv='nclr']"),k=p.querySelector("[data-pv='go']"),d=p.querySelector("[data-pv='x'],[data-qxpv='x']");$("pop").classList.toggle("np",!!n);$("pop").classList.toggle("pkm",!!k);$("pop").classList.toggle("pdm",!!d);if(!n&&!k&&!d){p.classList.remove("sized");p.removeAttribute("style")}}).observe($("pb"),{childList:true});
+$("rq").addEventListener("keyup",e=>{if(e.key=="Enter")$("qb").click()});
+/* ---------- 분기대회 표 숨김/펼침 ---------- */
+let qInputHidden=false,qBoardHidden=[false,false];
+function qInputView(){
+ const e=$("qtb"),b=$("qhide"),both=qBoardHidden[0]&&qBoardHidden[1];
+ if(e)e.hidden=qInputHidden;
+ ["qaprow","qmsgrow"].forEach(id=>{const x=$(id);if(x)x.hidden=qInputHidden});
+ if(b)b.textContent=both?(qInputHidden?"팀 입력 펼침":"팀 입력 숨김"):(qInputHidden?"펼침":"숨김");
+}
+function qBoardsView(){
+  [0,1].forEach(g=>{
+    const root=$(g?"gB":"gA");
+    if(!root)return;
+    const hide=!!S.qt&&qBoardHidden[g];
+    root.querySelectorAll(".card").forEach(c=>c.hidden=hide);
+    const b=root.querySelector(".qboard-toggle");
+    if(b){b.hidden=!S.qt;b.textContent=hide?"펼침":"숨김"}
+    root.classList.toggle("q-board-hidden",hide);
+  });
+  const both=!!S.qt&&qBoardHidden[0]&&qBoardHidden[1];
+  $("qm").classList.toggle("q-both-hidden",both);
+
+  const panel=$("qp"),placeholder=$("qph"),container=$("qm");
+  if(panel&&placeholder&&container){
+    if(both){
+      container.appendChild(panel);
+    }else if(placeholder.parentNode){
+      placeholder.parentNode.insertBefore(panel,placeholder.nextSibling);
+    }
+  }
+  qInputView();
+}
+function qens(){const q=S.q;q.n=Math.max(1,Math.min(20,Math.round(+q.n)||10));q.t=q.t.slice(0,20).map(t=>({p:(t&&Array.isArray(t.p)?t.p.slice(0,6):[]).map(x=>String(x||""))}));while(q.t.length<20)q.t.push({p:[]});q.t.forEach(t=>{while(t.p.length<6)t.p.push("")})}
+function qrender(){qens();const q=S.q;let h="<table><thead><tr><th>팀</th>";for(let k=0;k<6;k++)h+="<th>팀원"+(k+1)+"</th>";h+="</tr></thead><tbody>";
+ for(let i=0;i<q.n;i++){h+="<tr><td>"+(i+1)+"</td>";for(let k=0;k<6;k++)h+='<td><input class="qn" readonly inputmode="none" data-i="'+i+'" data-k="'+k+'" value="'+esc(q.t[i].p[k])+'"></td>';h+="</tr>"}
+ $("qtb").innerHTML=h+"</tbody></table>";$("qnv").textContent=q.n+"팀";qrefresh(false);qInputView();qpUpdateScale()}
+/* 팀원을 부수 숫자가 작은 순서(실력 순)로 앞에서부터 배치 */
+function qsort(){
+ const rk=nm=>{const r=S.roster.find(x=>x.name==nm.trim());return r?r.rank:1e9};
+ S.q.t.forEach((t,i)=>{
+  const m=t.p.filter(x=>x.trim()).sort((a,b)=>rk(a)-rk(b));
+  t.p=t.p.map((x,k)=>m[k]||"");
+  t.p.forEach((v,k)=>{const el=document.querySelector('.qn[data-i="'+i+'"][data-k="'+k+'"]');if(el)el.value=v});
+ });
+}
+/* 이름을 고른 뒤 다음에 입력할 빈칸 */
+function qnext(i){const n=S.q.t[i].p.filter(x=>x.trim()).length;return n<6?[i,n]:(i+1<S.q.n?[i+1,0]:null)}
+function qrefresh(sv){qsort();const cnt={};S.q.t.slice(0,S.q.n).forEach(t=>t.p.forEach(x=>{x=x.trim();if(x)cnt[x]=(cnt[x]||0)+1}));
+ document.querySelectorAll(".qn").forEach(el=>el.classList.toggle("bad",(cnt[el.value.trim()]||0)>1));if(S.qt)qrankRender();if(sv!==false)save()}
+function fillQ(g,L){const c=S[g?"db":"d"],pm={};c.t.forEach(t=>t.p.forEach((nm,k)=>{if(nm.trim()&&t.pd[k])pm[nm.trim()]=1}));
+ c.n=Math.max(3,L.length);c.t=[];c.r={};const k0=gi;G(g);ensure();G(k0);
+ L.forEach((nm,i)=>{c.t[i].p=nm.slice();c.t[i].pd=nm.map(x=>pm[x]?1:0)})}
+function qapply(){const q=S.q,V=[];
+ for(let i=0;i<q.n;i++){const m=q.t[i].p.map(x=>x.trim()).filter(Boolean);if(m.length<2)continue;
+  const o=m.map((nm,k)=>{const r=S.roster.find(x=>x.name==nm);return{nm,k,rk:r?r.rank:1e9}}).sort((a,b)=>a.rk-b.rk||a.k-b.k);V.push([o[0].nm,o[1].nm])}
+ if(!V.length){ask("팀원이 2명 이상인 팀이 없습니다. 팀 입력표에 팀원을 넣어 주세요.");return}
+ const go=()=>{S.mode="d";const h=Math.ceil(V.length/2);fillQ(0,V.slice(0,h));fillQ(1,V.slice(h));board();
+  $("qmsg").textContent="A팀 "+h+"팀, B팀 "+(V.length-h)+"팀을 반영했습니다."+(q.n-V.length?" (팀원 2명 미만인 "+(q.n-V.length)+"팀은 건너뜀)":"")};
+ if([S.d,S.db].some(c=>Object.values(c.r).some(r=>r&&(r.a!=null||r.b!=null))))ask("이미 입력된 대진 결과가 지워집니다. 그래도 반영할까요?",go,"반영");else go()}
+document.addEventListener("click",e=>{const b=e.target;
+ if(b.id=="qhide"){qInputHidden=!qInputHidden;qInputView();qpUpdateScale();return}
+ if(b.classList&&b.classList.contains("qboard-toggle")){if(!S.qt)return;const g=+(b.closest("[data-g]").dataset.g);qBoardHidden[g]=!qBoardHidden[g];qBoardsView();return}
+ if(b.dataset&&b.dataset.q){const v=Math.max(1,Math.min(20,S.q.n+(+b.dataset.q)));if(v!=S.q.n){S.q.n=v;qrender();save()}return}
+ if(b.id=="qap"){qapply();return}});
+/* ---------- 분기대회: A팀 vs B팀 시합표 (1~7위) ---------- */
+function qxens(){S.qx=(Array.isArray(S.qx)?S.qx:[]).slice(0,7).map(r=>({a:r&&r.a!=null?String(r.a):"",b:r&&r.b!=null?String(r.b):""}));while(S.qx.length<7)S.qx.push({a:"",b:""})}
+function qxrender(){qxens();let h="<table><thead><tr><th>순위</th><th>A팀</th><th>점수</th><th>B팀</th></tr></thead><tbody>";
+ for(let i=0;i<7;i++)h+="<tr><td>"+(i+1)+'위</td><td class="qxn" id="qxa'+i+'"></td><td class="qx-sc"><span class="qx-sc-wrap"><input type="number" readonly inputmode="none" min="0" data-x="'+i+'" data-f="a" value="'+esc(S.qx[i].a)+'"><span class="qx-colon">:</span><input type="number" readonly inputmode="none" min="0" data-x="'+i+'" data-f="b" value="'+esc(S.qx[i].b)+'"></span></td><td class="qxn" id="qxb'+i+'"></td></tr>';
+ $("qxt").innerHTML=h+"</tbody></table>";qxnames()}
+function qxnames(){
+ for(let i=0;i<7;i++)[0,1].forEach(g=>{const el=$("qx"+(g?"b":"a")+i);if(!el)return;const o=RES[g]&&RES[g].order,ix=o?o[i]:null;el.innerHTML=ix==null?"":qxPlayers(g,ix).map(p=>'<span class="qx-p">'+esc(p)+"</span>").join("")});
+ qrankRender()}
+/* 명단이 없는 시합 줄의 점수는 자동 삭제 */
+function qxclean(){
+ qxens();
+ for(let i=0;i<7;i++){
+  const ok=[0,1].every(g=>{const o=RES[g]&&RES[g].order,ix=o?o[i]:null,t=ix==null?null:S[g?"db":"d"].t[ix];return !!t&&t.p.slice(0,2).some(x=>x.trim())});
+  if(ok)continue;
+  S.qx[i]={a:"",b:""};
+  document.querySelectorAll('#qxt input[data-x="'+i+'"]').forEach(x=>x.value="");
+ }
+}
+/* 삭제 버튼: 시합 점수 전체 삭제 */
+document.addEventListener("click",e=>{
+ if(e.target.id!=="qxdel")return;
+ cp=null;qcp=null;
+ ask("시합 점수를 모두 삭제할까요?",()=>{S.qx=[];qxens();qxrender();save()},"삭제");
+});
+/* 시합 창 크기에 맞춰 글자 크기 조절 */
+function qxUpdateScale(){
+ const card=$("qxtCard");
+ if(!card)return;
+ let s=1;
+ if(card.classList.contains("sized")&&card.dataset.w0){
+  const r=card.getBoundingClientRect();
+  s=Math.max(0.45,Math.min(3,r.width/card.dataset.w0,r.height/card.dataset.h0));
+ }
+ card.style.setProperty("--qxs",s.toFixed(3));
+}
+/* 이미 입력된(회색) 이름을 눌렀을 때 잠깐 뜨는 안내 */
+let dupTimer=null;
+function dupMsg(){
+ let m=$("dupmsg");
+ if(!m){m=document.createElement("div");m.id="dupmsg";m.setAttribute("role","alert");document.body.appendChild(m)}
+ m.textContent="입력이 된 이름입니다";
+ clearTimeout(dupTimer);
+ dupTimer=setTimeout(()=>m.remove(),1500);
+}
+/* 팀 입력 삭제 버튼: 팀원 전체 삭제 */
+document.addEventListener("click",e=>{
+ if(e.target.id!=="qpdel")return;
+ cp=null;qcp=null;nc=null;
+ ask("입력한 팀원을 모두 삭제할까요?",()=>{S.q.t.forEach(t=>t.p=t.p.map(()=>""));qrender();save()},"삭제");
+});
+function qfullMembers(g,ix){
+ const t=S[g?"db":"d"].t[ix];
+ if(!t)return[];
+ const pair=t.p.slice(0,2).map(x=>x.trim()).filter(Boolean);
+ if(!pair.length)return[(ix+1)+"팀"];
+ const qm=S.q&&Array.isArray(S.q.t)?S.q.t.slice(0,S.q.n):[];
+ let best=null,bestScore=0;
+ qm.forEach(qt=>{
+  const mems=qt.p.map(x=>x.trim()).filter(Boolean);
+  const sc=pair.filter(nm=>mems.includes(nm)).length;
+  if(sc>bestScore){bestScore=sc;best=mems}
+ });
+ return (best&&bestScore>=pair.length)?best:pair;
+}
+function qrankRender(){
+ const el=$("qrank");
+ if(!el)return;
+ qxens();
+ const rows=[];
+ for(let i=0;i<7;i++){
+  const oA=RES[0]&&RES[0].order,oB=RES[1]&&RES[1].order;
+  const ixA=oA?oA[i]:null,ixB=oB?oB[i]:null;
+  if(ixA==null&&ixB==null)continue;
+  const sa=S.qx[i].a!==""?Number(S.qx[i].a):null;
+  const sb=S.qx[i].b!==""?Number(S.qx[i].b):null;
+  const decided=sa!==null&&sb!==null&&!Number.isNaN(sa)&&!Number.isNaN(sb)&&sa!==sb&&ixA!=null&&ixB!=null;
+  const baseRank=i*2+1;
+  if(decided){
+   const aWin=sa>sb;
+   rows.push({rank:baseRank+"위",top:baseRank,grp:aWin?"A팀":"B팀",mems:qfullMembers(aWin?0:1,aWin?ixA:ixB)});
+   rows.push({rank:(baseRank+1)+"위",top:baseRank+1,grp:aWin?"B팀":"A팀",mems:qfullMembers(aWin?1:0,aWin?ixB:ixA)});
+  }else{
+   if(ixA!=null)rows.push({rank:baseRank+"~"+(baseRank+1)+"위",top:0,grp:"A팀",mems:qfullMembers(0,ixA)});
+   if(ixB!=null)rows.push({rank:baseRank+"~"+(baseRank+1)+"위",top:0,grp:"B팀",mems:qfullMembers(1,ixB)});
+  }
+ }
+ if(!rows.length){
+  el.innerHTML='<p class="note">A팀·B팀 대진표의 경기가 끝나고 위 시합표에 점수를 입력하면 종합순위가 표시됩니다.</p>';
+  return;
+ }
+ let h="<table><thead><tr><th>종합순위</th><th>구분</th><th>팀원 전체</th></tr></thead><tbody>";
+ rows.forEach(r=>{
+  const mHtml=r.mems.map(m=>'<span class="qmb">'+esc(m)+"</span>").join("");
+  h+='<tr><td class="qrk'+(r.rank.includes("~")?" qpend":"")+'">'+esc(r.rank)+'</td><td class="qgrp">'+esc(r.grp)+'</td><td class="qmems">'+mHtml+"</td></tr>";
+ });
+ el.innerHTML=h+"</tbody></table>";
+}
+document.addEventListener("input",e=>{const b=e.target;if(b.dataset&&b.dataset.x!=null&&b.dataset.f){S.qx[+b.dataset.x][b.dataset.f]=b.value;qrankRender();save()}});
+const GT=t=>'<div class="gt" hidden><span class="gtname">'+t+'팀</span><button type="button" class="qtoggle qboard-toggle">숨김</button></div><div class="card"><div id="bd"></div></div><div class="card qh"><details><summary>동률일 때만 필요: 세트별 점수 입력 (선택)</summary><div id="mt"></div></details></div><div class="card qh"><h2>순위표 <small class="note" id="pg"></small> <button id="stt">접기</button></h2><div id="st"></div></div>';
+$("gA").innerHTML=GT("A");$("gB").innerHTML=GT("B");G(0);
+if(window.showSaveFilePicker&&window.showOpenFilePicker&&window.self===window.top){idb("get","fh").then(h=>{if(h)FH0=h;asvView()}).catch(asvView)}else asvView();
+stf();roster();board();qInputView();qBoardsView();
+
+/* ---------- A팀 vs B팀 시합 / 종합순위표 / 팀 입력 창 이동 및 크기 조절 ---------- */
+const qFloatZ={v:43};
+function qFloatPin(card){
+ if(card.classList.contains("floating"))return;
+ const r=card.getBoundingClientRect();
+ const ph=document.createElement("div");
+ ph.className="qfloat-ph";
+ ph.dataset.for=card.id;
+ ph.style.width=r.width+"px";
+ ph.style.height=r.height+"px";
+ ph.style.marginBottom="14px";
+ card.parentNode.insertBefore(ph,card);
+ card.classList.add("floating");
+ card.style.left=r.left+"px";
+ card.style.top=r.top+"px";
+ card.style.width=r.width+"px";
+ const btn=card.querySelector(".qrst-pos");
+ if(btn)btn.hidden=false;
+}
+function qFloatReset(card){
+ const ph=document.querySelector('.qfloat-ph[data-for="'+card.id+'"]');
+ if(ph)ph.remove();
+ card.classList.remove("floating","sized");
+ card.removeAttribute("style");
+ delete card.dataset.w0;delete card.dataset.h0;
+ if(card.id==="qxtCard")qxUpdateScale();
+ const btn=card.querySelector(".qrst-pos");
+ if(btn)btn.hidden=true;
+ if(card.id==="qpCard")qpUpdateScale();
+ if(card.id==="qrankCard")qrankUpdateScale();
+}
+document.addEventListener("pointerdown",e=>{
+ const rz=e.target.closest(".qfloat .qrsz,#qpCard .qrsz");
+ if(rz){
+  const card=rz.closest(".qfloat,#qpCard");
+  e.preventDefault();
+  qFloatPin(card);
+  card.style.zIndex=++qFloatZ.v;
+  const r=card.getBoundingClientRect(),x0=e.clientX,y0=e.clientY;
+  if(!card.dataset.w0){card.dataset.w0=r.width;card.dataset.h0=r.height;card.dataset.s0=card.style.getPropertyValue("--qscale")||1}
+  card.classList.add("sized");
+  card.style.height=r.height+"px";
+  const mv=ev=>{
+   const w=Math.max(220,Math.min(innerWidth-r.left-6,r.width+ev.clientX-x0));
+   const h=Math.max(120,Math.min(innerHeight-r.top-6,r.height+ev.clientY-y0));
+   card.style.width=w+"px";
+   card.style.height=h+"px";
+   if(card.id==="qpCard")qpUpdateScale();
+   if(card.id==="qrankCard")qrankUpdateScale();
+   if(card.id==="qxtCard")qxUpdateScale();
+  };
+  const up=()=>{document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up)};
+  document.addEventListener("pointermove",mv);
+  document.addEventListener("pointerup",up);
+  return;
+ }
+ const hd=e.target.closest(".qfloat h2,#qpCard h2");
+ if(hd&&!e.target.closest("button")){
+  const card=hd.closest(".qfloat,#qpCard");
+  e.preventDefault();
+  qFloatPin(card);
+  card.style.zIndex=++qFloatZ.v;
+  const r=card.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
+  const mv=ev=>{
+   const l=Math.max(0,Math.min(innerWidth-80,ev.clientX-dx));
+   const t=Math.max(0,Math.min(innerHeight-40,ev.clientY-dy));
+   card.style.left=l+"px";
+   card.style.top=t+"px";
+  };
+  const up=()=>{document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up)};
+  document.addEventListener("pointermove",mv);
+  document.addEventListener("pointerup",up);
+ }
+});
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".qrst-pos");
+ if(!b)return;
+ const card=$(b.dataset.qrst);
+ if(card)qFloatReset(card);
+});
+
+/* ---------- 팀 입력 창 크기에 따른 능동형 글자/칸 크기 조절 ---------- */
+function qpUpdateScale(){
+ const card=$("qpCard");
+ if(!card)return;
+ const rect=card.getBoundingClientRect();
+ const w=rect.width||card.clientWidth||480;
+ const h=rect.height||0;
+ let s=w/480;
+ if(h>0){
+  const sh=h/440;
+  s=Math.min(s,Math.max(0.55,sh));
+ }
+ s=Math.max(0.55,Math.min(2.2,s));
+ card.style.setProperty("--qpscale",s.toFixed(3));
+}
+
+/* ---------- 종합순위표 창 크기에 따른 능동형 글자 크기 조절 ---------- */
+function qrankUpdateScale(){
+ const card=$("qrankCard");
+ if(!card)return;
+ const rect=card.getBoundingClientRect();
+ if(!rect.width)return;
+ let s=rect.width/520;
+ if(card.classList.contains("sized")&&card.dataset.w0)
+  s=card.dataset.s0*Math.min(rect.width/card.dataset.w0,rect.height/card.dataset.h0);
+ s=Math.max(0.3,Math.min(3,s));
+ card.style.setProperty("--qscale",s.toFixed(3));
+}
+if(window.ResizeObserver){
+ const qrankRO=new ResizeObserver(()=>requestAnimationFrame(qrankUpdateScale));
+ if($("qrankCard"))qrankRO.observe($("qrankCard"));
+ const qpRO=new ResizeObserver(()=>qpUpdateScale());
+ if($("qpCard"))qpRO.observe($("qpCard"));
+}
+window.addEventListener("resize",()=>{qrankUpdateScale();qpUpdateScale()});
+const _origQrankRender=qrankRender;
+qrankRender=function(){
+ _origQrankRender();
+ qrankUpdateScale();
+};
+setTimeout(()=>{qrankUpdateScale();qpUpdateScale()},0);
+</script></body></html>
